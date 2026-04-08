@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Prep Template — User Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f6f8;
+  --surface: #eef0f3;
+  --card: #ffffff;
+  --border: #dde1e7;
+  --text: #1a1d23;
+  --muted: #5a6274;
+  --subtle: #9ba3b2;
+  --acc: #c45e08;
+  --acc2: #1a5fa8;
+  --acc3: #1a7835;
+  --code-bg: #1c2128;
+  --code-text: #e6edf3;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ── Header ── */
+.site-header {
+  background: linear-gradient(135deg, #1a1d23 0%, #2d3142 100%);
+  color: #fff;
+  padding: 3.5rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(196,94,8,.18) 0%, transparent 70%),
+              radial-gradient(ellipse at 20% 80%, rgba(26,95,168,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.site-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  position: relative;
+}
+.site-header h1 em { font-style: normal; color: #f0883e; }
+.site-header .tagline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .85rem;
+  color: #8b949e;
+  margin-top: .8rem;
+  letter-spacing: .06em;
+  position: relative;
+}
+.badge-row {
+  display: flex;
+  gap: .6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+  position: relative;
+}
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.badge-orange { background: rgba(240,136,62,.2); color: #f0883e; border: 1px solid rgba(240,136,62,.4); }
+.badge-blue   { background: rgba(88,166,255,.2); color: #58a6ff; border: 1px solid rgba(88,166,255,.4); }
+.badge-green  { background: rgba(63,185,80,.2);  color: #3fb950; border: 1px solid rgba(63,185,80,.4); }
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { display: none; }
+}
+
+/* ── TOC ── */
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  font-size: .82rem;
+}
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: .8rem;
+}
+.toc ol { padding-left: 1.2rem; list-style: decimal; }
+.toc li { margin-bottom: .35rem; }
+.toc a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.toc a:hover { color: var(--acc); }
+.toc .sub { padding-left: 1rem; font-size: .78rem; }
+
+/* ── Content ── */
+.content section { margin-bottom: 3rem; }
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 2px solid var(--border);
+  scroll-margin-top: 1.5rem;
+}
+h2 .sec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--acc);
+  display: block;
+  margin-bottom: .25rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1.5rem 0 .6rem;
+  color: var(--text);
+}
+p { margin-bottom: .9rem; color: var(--text); }
+p:last-child { margin-bottom: 0; }
+
+/* ── Cards / Callouts ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.2rem;
+}
+.callout {
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+}
+.callout-icon { flex-shrink: 0; font-size: 1.1rem; margin-top: .05rem; }
+.callout.tip    { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.callout.warn   { background: #fffbeb; border: 1px solid #fde68a; }
+.callout.info   { background: #eff6ff; border: 1px solid #bfdbfe; }
+.callout.danger { background: #fef2f2; border: 1px solid #fecaca; }
+.callout strong { color: var(--text); }
+
+/* ── Code blocks ── */
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  position: relative;
+}
+pre .comment { color: #8b949e; }
+pre .key     { color: #79c0ff; }
+pre .str     { color: #a5d6ff; }
+pre .num     { color: #f2cc60; }
+pre .bool    { color: #ff7b72; }
+pre .punct   { color: #e6edf3; }
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82em;
+  background: rgba(175,184,193,.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--acc2);
+}
+pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.code-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .3rem;
+  display: block;
+}
+
+/* ── Steps ── */
+.steps { counter-reset: step; display: flex; flex-direction: column; gap: 1rem; }
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+.step-num {
+  counter-increment: step;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-body { flex: 1; }
+.step-body strong { display: block; margin-bottom: .3rem; font-size: .97rem; }
+
+/* ── Feature grid ── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+.feature-icon { font-size: 1.5rem; margin-bottom: .5rem; }
+.feature-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: .97rem;
+  font-weight: 700;
+  margin-bottom: .3rem;
+}
+.feature-card p { font-size: .85rem; color: var(--muted); margin: 0; }
+
+/* ── Schema table ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 1rem;
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  background: var(--surface);
+  padding: 10px 14px;
+  text-align: left;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+td code { font-size: .78em; }
+.req { color: #dc2626; font-weight: 700; font-size: .72rem; font-family: 'JetBrains Mono', monospace; }
+.opt { color: #6d28d9; font-size: .72rem; font-family: 'JetBrains Mono', monospace; }
+
+/* ── Flow diagram ── */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin: 1rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+}
+.flow-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.flow-box.accent { background: var(--acc); color: #fff; border-color: var(--acc); }
+.flow-box.blue   { background: var(--acc2); color: #fff; border-color: var(--acc2); }
+.flow-arrow { color: var(--muted); font-size: 1rem; }
+
+/* ── AI prompt example ── */
+.ai-prompt {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.ai-prompt-label {
+  background: #161b22;
+  padding: 8px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8b949e;
+  border-bottom: 1px solid #30363d;
+}
+.ai-prompt pre {
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  padding: 1.2rem 1.4rem;
+}
+
+/* ── File tree ── */
+.file-tree {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.file-tree .dir  { color: #79c0ff; }
+.file-tree .file { color: #e6edf3; }
+.file-tree .note { color: #8b949e; }
+.file-tree .hi   { color: #f0883e; font-weight: 700; }
+
+/* ── Kbd ── */
+kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 7px;
+  color: var(--text);
+}
+
+/* ── Footer ── */
+footer {
+  background: #1a1d23;
+  color: #8b949e;
+  text-align: center;
+  padding: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  margin-top: 2rem;
+}
+footer a { color: #58a6ff; text-decoration: none; }
+
+ul, ol { padding-left: 1.4rem; margin-bottom: .9rem; }
+li { margin-bottom: .3rem; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ HEADER -->
+<header class="site-header">
+  <h1>Exam Prep <em>Template</em><br>User Guide</h1>
+  <p class="tagline">A zero-dependency, configuration-driven study system for any subject</p>
+  <div class="badge-row">
+    <span class="badge badge-orange">No Build Step</span>
+    <span class="badge badge-blue">Python 3 · stdlib only</span>
+    <span class="badge badge-green">Vanilla JS · ES6+</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════ LAYOUT -->
+<div class="layout">
+
+  <!-- ── TOC ── -->
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#quickstart">Quick Start</a></li>
+      <li><a href="#files">File Structure</a></li>
+      <li><a href="#config">Configuring config.json</a>
+        <ol class="sub">
+          <li><a href="#cfg-app">App identity</a></li>
+          <li><a href="#cfg-exam">Exam settings</a></li>
+          <li><a href="#cfg-domains">Domains</a></li>
+          <li><a href="#cfg-sources">Sources</a></li>
+          <li><a href="#cfg-scenarios">Scenarios</a></li>
+          <li><a href="#cfg-banks">Banks</a></li>
+          <li><a href="#cfg-readiness">Readiness</a></li>
+        </ol>
+      </li>
+      <li><a href="#questions">Writing Questions</a>
+        <ol class="sub">
+          <li><a href="#q-schema">Schema reference</a></li>
+          <li><a href="#q-types">Single vs. multi</a></li>
+          <li><a href="#q-scenarios">Scenario questions</a></li>
+          <li><a href="#q-multibank">Multiple banks</a></li>
+        </ol>
+      </li>
+      <li><a href="#flashcards">Writing Flashcards</a></li>
+      <li><a href="#ai">Generating Content with AI</a>
+        <ol class="sub">
+          <li><a href="#ai-questions">Questions from a book</a></li>
+          <li><a href="#ai-flashcards">Flashcards from a book</a></li>
+          <li><a href="#ai-scenarios">Scenario contexts</a></li>
+        </ol>
+      </li>
+      <li><a href="#import">Browser Import Feature</a></li>
+      <li><a href="#features">App Features</a></li>
+      <li><a href="#examples">Subject Examples</a>
+        <ol class="sub">
+          <li><a href="#ex-pmp">PMP / PMBOK</a></li>
+          <li><a href="#ex-physics">AP Physics</a></li>
+          <li><a href="#ex-math">Mathematics</a></li>
+        </ol>
+      </li>
+      <li><a href="#tips">Tips &amp; Best Practices</a></li>
+    </ol>
+  </nav>
+
+  <!-- ── CONTENT ── -->
+  <main class="content">
+
+    <!-- ════ 1. OVERVIEW ════ -->
+    <section id="overview">
+      <h2><span class="sec-num">Section 01</span>Overview</h2>
+
+      <p>The <strong>Exam Prep Template</strong> is a fully self-contained web application for exam preparation on <em>any</em> subject. It ships with five study tools out of the box — all driven by three simple JSON files you control.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h4>Question Bank</h4>
+          <p>Browse all questions by domain, filter by type, difficulty, source, or mastery level. Flag questions to revisit.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✏️</div>
+          <h4>Quiz Mode</h4>
+          <p>Generate timed or untimed practice papers with full control over domain focus, question type and difficulty.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎭</div>
+          <h4>Scenarios</h4>
+          <p>Case-study learning: a rich context passage followed by a cluster of related questions. Great for applied exams.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🃏</div>
+          <h4>Flash Cards</h4>
+          <p>Spaced-learning card grid with study mode, starred / learned tracking, and per-domain filtering.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h4>Intelligence Dashboard</h4>
+          <p>Live readiness score, weak-spot detection, quiz history, domain coverage heatmap, and Weak Zone Drill.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📁</div>
+          <h4>Question Import</h4>
+          <p>Load any JSON question file directly in the browser — no server restart needed. Great for experimenting.</p>
+        </div>
+      </div>
+
+      <p><strong>Everything is configuration-driven.</strong> You never touch <code>app.js</code> or <code>index.html</code>. You only edit three files:</p>
+      <ul>
+        <li><code>config.json</code> — subject identity, domains, exam rules, scenarios</li>
+        <li><code>questions.json</code> — question banks</li>
+        <li><code>flashcards.json</code> — flash card pairs</li>
+      </ul>
+    </section>
+
+    <!-- ════ 2. QUICK START ════ -->
+    <section id="quickstart">
+      <h2><span class="sec-num">Section 02</span>Quick Start</h2>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div><strong>Requirement:</strong> Python 3.6+ (standard library only — no pip installs needed). Check with <kbd>python --version</kbd> or <kbd>python3 --version</kbd>.</div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Open a terminal in the <code>solution_template/</code> folder</strong>
+            On Windows: right-click the folder → <em>Open in Terminal</em>.<br>
+            On Mac/Linux: <kbd>cd path/to/solution_template</kbd>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Start the server</strong>
+            <span class="code-label" style="margin-top:.5rem">terminal</span>
+            <pre><code>python server.py</code></pre>
+            You should see: <code>Exam Prep server running at http://localhost:8080</code>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Open the app in your browser</strong>
+            Navigate to <code>http://localhost:8080</code>. The app loads the physics example by default.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Adapt to your subject</strong>
+            Edit <code>config.json</code>, <code>questions.json</code>, and <code>flashcards.json</code> — then refresh the browser. No restart needed for content changes; only restart the server if you modify <code>server.py</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div><strong>Custom port:</strong> <code>python server.py 9000</code> runs on port 9000 instead. Useful when 8080 is already in use.</div>
+      </div>
+    </section>
+
+    <!-- ════ 3. FILE STRUCTURE ════ -->
+    <section id="files">
+      <h2><span class="sec-num">Section 03</span>File Structure</h2>
+
+      <div class="file-tree">
+        <span class="dir">solution_template/</span><br>
+        <span class="note">│</span><br>
+        <span class="note">├── </span><span class="hi">config.json</span>         <span class="note">← subject config (YOU EDIT THIS)</span><br>
+        <span class="note">├── </span><span class="hi">questions.json</span>      <span class="note">← question banks  (YOU EDIT THIS)</span><br>
+        <span class="note">├── </span><span class="hi">flashcards.json</span>     <span class="note">← flash cards     (YOU EDIT THIS)</span><br>
+        <span class="note">│</span><br>
+        <span class="note">├── </span><span class="file">server.py</span>           <span class="note">← Python HTTP server (do not edit)</span><br>
+        <span class="note">├── </span><span class="file">index.html</span>          <span class="note">← UI shell         (do not edit)</span><br>
+        <span class="note">├── </span><span class="file">app.js</span>              <span class="note">← application logic (do not edit)</span><br>
+        <span class="note">└── </span><span class="file">README.html</span>         <span class="note">← this guide</span>
+      </div>
+
+      <p>The three highlighted files are the only ones you need to touch. The others are the engine — leave them as-is.</p>
+
+      <h3>How the server API works</h3>
+
+      <table>
+        <thead><tr><th>Request</th><th>Returns</th><th>Source file</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /</code></td><td>The app HTML page</td><td><code>index.html</code></td></tr>
+          <tr><td><code>GET /api/config</code></td><td>Full configuration object</td><td><code>config.json</code></td></tr>
+          <tr><td><code>GET /api/flashcards</code></td><td>Array of flash card objects</td><td><code>flashcards.json</code></td></tr>
+          <tr><td><code>GET /api/banks</code></td><td>List of available question banks</td><td><code>config.json → banks</code></td></tr>
+          <tr><td><code>GET /api/questions?bank=primary</code></td><td>Array of questions for that bank</td><td><code>questions.json</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="flow">
+        <span class="flow-box">Browser loads</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-box accent">/api/config</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-box blue">/api/flashcards</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-box accent">/api/questions?bank=primary</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-box">App renders</span>
+      </div>
+    </section>
+
+    <!-- ════ 4. CONFIG ════ -->
+    <section id="config">
+      <h2><span class="sec-num">Section 04</span>Configuring config.json</h2>
+
+      <p><code>config.json</code> is the single source of truth for your exam's identity, structure, and rules. Here is the complete annotated schema:</p>
+
+      <h3 id="cfg-app">4.1 — App identity (<code>app</code>)</h3>
+      <span class="code-label">config.json → app</span>
+      <pre><code>{
+  <span class="key">"app"</span>: {
+    <span class="key">"title"</span>:              <span class="str">"PMP Exam Prep"</span>,         <span class="comment">// Browser tab title</span>
+    <span class="key">"logo_primary"</span>:       <span class="str">"Project"</span>,               <span class="comment">// First word in top-left logo</span>
+    <span class="key">"logo_accent"</span>:        <span class="str">"Master"</span>,                <span class="comment">// Accent word (shown in brand colour)</span>
+    <span class="key">"logo_suffix"</span>:        <span class="str">"PMP Prep"</span>,              <span class="comment">// Text after the dash in logo</span>
+    <span class="key">"version"</span>:            <span class="str">"1"</span>,                     <span class="comment">// Increment when Q count changes significantly</span>
+    <span class="key">"localStorage_prefix"</span>: <span class="str">"pmpprep_"</span>             <span class="comment">// Namespaces all saved data (unique per subject!)</span>
+  }
+}</code></pre>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> <code>localStorage_prefix</code> must be unique for each subject you run on the same machine/browser. If two subjects share a prefix, their quiz history and question stats will collide.</div>
+      </div>
+
+      <h3 id="cfg-exam">4.2 — Exam settings (<code>exam</code>)</h3>
+      <span class="code-label">config.json → exam</span>
+      <pre><code>{
+  <span class="key">"exam"</span>: {
+    <span class="key">"name"</span>:                 <span class="str">"Project Management Professional"</span>,
+    <span class="key">"code"</span>:                 <span class="str">"PMP"</span>,                   <span class="comment">// Used in export filenames</span>
+    <span class="key">"hero_title_line1"</span>:    <span class="str">"Project"</span>,               <span class="comment">// Large hero heading — line 1</span>
+    <span class="key">"hero_title_accent"</span>:   <span class="str">"Management"</span>,            <span class="comment">// Accent word (displayed in colour)</span>
+    <span class="key">"hero_title_line2"</span>:    <span class="str">"Professional · PMP"</span>,   <span class="comment">// Hero heading — line 2</span>
+    <span class="key">"hero_description"</span>:    <span class="str">"Complete question bank covering all PMBOK domains."</span>,
+    <span class="key">"pass_score"</span>:          <span class="num">65</span>,                      <span class="comment">// % required to pass (shown in results)</span>
+    <span class="key">"full_exam_questions"</span>: <span class="num">180</span>,                     <span class="comment">// Questions in the "Simulate Full Exam" run</span>
+    <span class="key">"full_exam_time_minutes"</span>: <span class="num">230</span>                  <span class="comment">// Timer for the full exam simulation</span>
+  }
+}</code></pre>
+
+      <h3 id="cfg-domains">4.3 — Domains (<code>domains</code>)</h3>
+      <p>Domains are the subject areas of your exam. Each domain gets its own colour, weight, and section in the Question Bank. You can have as few as 1 or as many as you need — the UI adapts automatically.</p>
+
+      <span class="code-label">config.json → domains</span>
+      <pre><code>{
+  <span class="key">"domains"</span>: [
+    { <span class="key">"name"</span>: <span class="str">"People"</span>,               <span class="key">"weight"</span>: <span class="str">"42%"</span>, <span class="key">"color"</span>: <span class="str">"#c45e08"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Process"</span>,              <span class="key">"weight"</span>: <span class="str">"50%"</span>, <span class="key">"color"</span>: <span class="str">"#1a5fa8"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Business Environment"</span>, <span class="key">"weight"</span>: <span class="str">"8%"</span>,  <span class="key">"color"</span>: <span class="str">"#1a7835"</span> }
+  ]
+}</code></pre>
+
+      <p>The <strong>order matters</strong>: domain index 0 = first entry. When you write questions, the <code>d</code> field references this index (0, 1, 2, …). The <code>weight</code> string is display-only — it is also used to allocate questions in the <em>Simulate Full Exam</em> mode (must be a percentage string like <code>"42%"</code>).</p>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div><strong>Colour picker:</strong> Use any CSS hex colour. For good contrast, pick distinct mid-tone hues. Recommended palette: <code>#c45e08</code> (amber), <code>#1a5fa8</code> (blue), <code>#1a7835</code> (green), <code>#6d28d9</code> (purple), <code>#c8251e</code> (red).</div>
+      </div>
+
+      <h3 id="cfg-sources">4.4 — Sources (<code>sources</code>)</h3>
+      <p>Sources are short codes that label where each question came from. They appear as small badges in the Question Bank and can be filtered. Define as many as you like.</p>
+      <span class="code-label">config.json → sources</span>
+      <pre><code>{
+  <span class="key">"sources"</span>: {
+    <span class="str">"TB"</span>:  <span class="str">"Textbook"</span>,
+    <span class="str">"PP"</span>:  <span class="str">"Past Papers"</span>,
+    <span class="str">"REV"</span>: <span class="str">"Review Guide"</span>,
+    <span class="str">"AI"</span>:  <span class="str">"AI Generated"</span>
+  }
+}</code></pre>
+      <p>In <code>questions.json</code>, each question can then use <code>"src": "TB"</code> to identify its origin.</p>
+
+      <h3 id="cfg-scenarios">4.5 — Scenarios (<code>scenarios</code>)</h3>
+      <p>Scenarios are rich case-study passages. Questions tagged with <code>"s": 0</code> belong to the first scenario, <code>"s": 1</code> to the second, and so on. If your exam has no case studies, set this to an empty array <code>[]</code>.</p>
+      <span class="code-label">config.json → scenarios</span>
+      <pre><code>{
+  <span class="key">"scenarios"</span>: [
+    {
+      <span class="key">"title"</span>:       <span class="str">"Hospital Expansion Project"</span>,
+      <span class="key">"color"</span>:       <span class="str">"#c45e08"</span>,          <span class="comment">// Accent colour for this scenario's UI</span>
+      <span class="key">"domains"</span>:     <span class="str">"People · Process"</span>, <span class="comment">// Display-only label</span>
+      <span class="key">"description"</span>: <span class="str">"You are the project manager for a 24-month hospital expansion. Budget is $12M. The client has just requested a scope change that would add 3 months to the schedule. Stakeholders are misaligned..."</span>
+    }
+  ]
+}</code></pre>
+
+      <h3 id="cfg-banks">4.6 — Banks (<code>banks</code>)</h3>
+      <p>A bank is a named set of questions inside <code>questions.json</code>. Most subjects need only one bank. Add a second if you want to separate, for example, a "Foundation" set from an "Advanced" set.</p>
+      <span class="code-label">config.json → banks</span>
+      <pre><code>{
+  <span class="key">"banks"</span>: [
+    {
+      <span class="key">"id"</span>:          <span class="str">"primary"</span>,              <span class="comment">// Must match the key in questions.json</span>
+      <span class="key">"label"</span>:       <span class="str">"PMP Primary Bank"</span>,     <span class="comment">// Shown in the Quiz Mode selector</span>
+      <span class="key">"description"</span>: <span class="str">"600 exam-style questions"</span>
+    },
+    {
+      <span class="key">"id"</span>:    <span class="str">"foundation"</span>,
+      <span class="key">"label"</span>: <span class="str">"Foundation Concepts"</span>
+    }
+  ]
+}</code></pre>
+
+      <h3 id="cfg-readiness">4.7 — Readiness formula (<code>readiness</code>)</h3>
+      <p>The Intelligence Dashboard calculates a <em>readiness score</em> using a weighted blend of three signals. You can tune the weights and change the verdict labels to match your exam's culture.</p>
+      <span class="code-label">config.json → readiness</span>
+      <pre><code>{
+  <span class="key">"readiness"</span>: {
+    <span class="key">"weights"</span>: {
+      <span class="key">"cumulative"</span>: <span class="num">0.55</span>,  <span class="comment">// All-time accuracy across every question attempted</span>
+      <span class="key">"recent"</span>:     <span class="num">0.30</span>,  <span class="comment">// Average score of last 3 quiz sessions</span>
+      <span class="key">"coverage"</span>:   <span class="num">0.15</span>   <span class="comment">// % of questions attempted at least once (must sum to 1.0)</span>
+    },
+    <span class="key">"verdicts"</span>: [
+      { <span class="key">"min"</span>: <span class="num">85</span>, <span class="key">"label"</span>: <span class="str">"EXAM READY"</span>   },
+      { <span class="key">"min"</span>: <span class="num">70</span>, <span class="key">"label"</span>: <span class="str">"NEARLY THERE"</span> },
+      { <span class="key">"min"</span>: <span class="num">50</span>, <span class="key">"label"</span>: <span class="str">"IN PROGRESS"</span>  },
+      { <span class="key">"min"</span>:  <span class="num">0</span>, <span class="key">"label"</span>: <span class="str">"EARLY STAGE"</span>  }
+    ]
+  }
+}</code></pre>
+    </section>
+
+    <!-- ════ 5. QUESTIONS ════ -->
+    <section id="questions">
+      <h2><span class="sec-num">Section 05</span>Writing Questions</h2>
+
+      <h3 id="q-schema">5.1 — Schema reference</h3>
+      <p>Each question in <code>questions.json</code> is an object in an array. Here is the complete field reference:</p>
+
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Required?</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>d</code></td><td>integer</td><td><span class="req">REQUIRED</span></td><td>Domain index (0-based) matching your <code>config.json → domains</code> array position</td></tr>
+          <tr><td><code>type</code></td><td>string</td><td><span class="req">REQUIRED</span></td><td><code>"single"</code> for one correct answer, <code>"multi"</code> for multiple correct answers</td></tr>
+          <tr><td><code>q</code></td><td>string</td><td><span class="req">REQUIRED</span></td><td>The question stem text</td></tr>
+          <tr><td><code>opts</code></td><td>string[]</td><td><span class="req">REQUIRED</span></td><td>Array of answer option texts (typically 4, maximum 7). Do not include A/B/C letters — the app adds them</td></tr>
+          <tr><td><code>ans</code></td><td>integer[]</td><td><span class="req">REQUIRED</span></td><td>Array of 0-based indices of the correct option(s). Single-choice: <code>[0]</code>. Multi: <code>[0, 2]</code></td></tr>
+          <tr><td><code>exp</code></td><td>string</td><td><span class="req">REQUIRED</span></td><td>Explanation shown after revealing the answer. Plain text; basic HTML like <code>&lt;strong&gt;</code> is supported</td></tr>
+          <tr><td><code>src</code></td><td>string</td><td><span class="opt">optional</span></td><td>Source code key from <code>config.json → sources</code> (e.g. <code>"TB"</code>). Omit if not tracking sources</td></tr>
+          <tr><td><code>difc</code></td><td>string</td><td><span class="opt">optional</span></td><td>Difficulty: <code>"easy"</code>, <code>"med"</code>, or <code>"hard"</code>. Used for filtering and badge display</td></tr>
+          <tr><td><code>s</code></td><td>integer</td><td><span class="opt">optional</span></td><td>Scenario index (0-based). Only include for scenario questions — general questions must <em>not</em> have this field</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="q-types">5.2 — Single vs. multi-choice examples</h3>
+
+      <span class="code-label">questions.json — single-choice example</span>
+      <pre><code>{
+  <span class="key">"d"</span>:    <span class="num">0</span>,
+  <span class="key">"type"</span>: <span class="str">"single"</span>,
+  <span class="key">"src"</span>:  <span class="str">"TB"</span>,
+  <span class="key">"difc"</span>: <span class="str">"med"</span>,
+  <span class="key">"q"</span>:    <span class="str">"A project manager notices that a key stakeholder is consistently absent from status meetings. What should the project manager do FIRST?"</span>,
+  <span class="key">"opts"</span>: [
+    <span class="str">"Escalate the issue to the project sponsor"</span>,
+    <span class="str">"Schedule a one-on-one meeting to understand the stakeholder's concerns"</span>,
+    <span class="str">"Remove the stakeholder from the distribution list"</span>,
+    <span class="str">"Document the absences in the project log and continue"</span>
+  ],
+  <span class="key">"ans"</span>: [<span class="num">1</span>],
+  <span class="key">"exp"</span>: <span class="str">"The first step is always to understand the root cause before escalating or taking action. A private conversation surfaces the underlying concern — workload, relevance, or scheduling conflict — and preserves the relationship."</span>
+}</code></pre>
+
+      <span class="code-label">questions.json — multi-choice example</span>
+      <pre><code>{
+  <span class="key">"d"</span>:    <span class="num">1</span>,
+  <span class="key">"type"</span>: <span class="str">"multi"</span>,
+  <span class="key">"difc"</span>: <span class="str">"hard"</span>,
+  <span class="key">"q"</span>:    <span class="str">"Which of the following are inputs to the Develop Project Charter process? (Select all that apply.)"</span>,
+  <span class="key">"opts"</span>: [
+    <span class="str">"Business case"</span>,
+    <span class="str">"WBS dictionary"</span>,
+    <span class="str">"Agreements"</span>,
+    <span class="str">"Enterprise environmental factors"</span>,
+    <span class="str">"Stakeholder register"</span>
+  ],
+  <span class="key">"ans"</span>: [<span class="num">0</span>, <span class="num">2</span>, <span class="num">3</span>],
+  <span class="key">"exp"</span>: <span class="str">"Inputs to Develop Project Charter are: Business documents (business case, benefits management plan), Agreements, EEFs, and OPAs. The WBS dictionary and Stakeholder register are outputs of later processes."</span>
+}</code></pre>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div><strong>Answer index:</strong> <code>ans</code> uses the position in the <code>opts</code> array (0 = first option, 1 = second, etc.). The app shuffles options on display but tracks the original indices — so always reference the original position, not A/B/C labels.</div>
+      </div>
+
+      <h3 id="q-scenarios">5.3 — Scenario questions</h3>
+      <p>Scenario questions are identical to regular questions but include an <code>"s"</code> field that links them to a scenario defined in <code>config.json → scenarios</code>.</p>
+
+      <span class="code-label">questions.json — scenario question</span>
+      <pre><code>{
+  <span class="key">"d"</span>:    <span class="num">0</span>,
+  <span class="key">"type"</span>: <span class="str">"single"</span>,
+  <span class="key">"s"</span>:    <span class="num">0</span>,          <span class="comment">// Links to scenarios[0] in config.json</span>
+  <span class="key">"q"</span>:    <span class="str">"The scope change requested by the client will add 3 months to the schedule. The project manager should FIRST..."</span>,
+  <span class="key">"opts"</span>: [
+    <span class="str">"Reject the change request immediately to protect the timeline"</span>,
+    <span class="str">"Perform an integrated change control assessment"</span>,
+    <span class="str">"Approve the change to maintain client satisfaction"</span>,
+    <span class="str">"Request additional budget before analysing the impact"</span>
+  ],
+  <span class="key">"ans"</span>: [<span class="num">1</span>],
+  <span class="key">"exp"</span>: <span class="str">"All changes go through Integrated Change Control — assess impact on scope, time, cost, quality, risk, and resources before deciding."</span>
+}</code></pre>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Index ordering:</strong> General questions (without <code>"s"</code>) must come <em>before</em> scenario questions in the array. Never re-order existing questions — the app stores per-question stats by array index. Only append new questions at the end.</div>
+      </div>
+
+      <h3 id="q-multibank">5.4 — Using multiple banks</h3>
+      <span class="code-label">questions.json — multi-bank structure</span>
+      <pre><code>{
+  <span class="key">"primary"</span>: [
+    <span class="comment">// ... your main exam questions</span>
+  ],
+  <span class="key">"foundation"</span>: [
+    <span class="comment">// ... introductory / concept-check questions</span>
+  ]
+}</code></pre>
+      <p>Both banks must also be declared in <code>config.json → banks</code> with matching <code>id</code> values. The Quiz Mode dropdown will show both, and stats are tracked separately per bank.</p>
+    </section>
+
+    <!-- ════ 6. FLASHCARDS ════ -->
+    <section id="flashcards">
+      <h2><span class="sec-num">Section 06</span>Writing Flashcards</h2>
+
+      <p><code>flashcards.json</code> is a flat array of card objects. Each card has a question side and an answer side, plus a domain index so cards can be filtered by topic.</p>
+
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Required?</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>d</code></td><td>integer</td><td><span class="req">REQUIRED</span></td><td>Domain index (same 0-based scale as questions)</td></tr>
+          <tr><td><code>q</code></td><td>string</td><td><span class="req">REQUIRED</span></td><td>The question / prompt shown on the front of the card</td></tr>
+          <tr><td><code>a</code></td><td>string</td><td><span class="req">REQUIRED</span></td><td>The answer / explanation on the back. Supports basic HTML: <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;br&gt;</code></td></tr>
+        </tbody>
+      </table>
+
+      <span class="code-label">flashcards.json — example</span>
+      <pre><code>[
+  {
+    <span class="key">"d"</span>: <span class="num">0</span>,
+    <span class="key">"q"</span>: <span class="str">"What is the purpose of a project charter?"</span>,
+    <span class="key">"a"</span>: <span class="str">"&lt;strong&gt;Formally authorises the project&lt;/strong&gt; and gives the project manager authority to apply organisational resources. It documents: project purpose, measurable objectives, high-level requirements, summary milestones, pre-approved budget, and sponsor approval."</span>
+  },
+  {
+    <span class="key">"d"</span>: <span class="num">1</span>,
+    <span class="key">"q"</span>: <span class="str">"Define the critical path."</span>,
+    <span class="key">"a"</span>: <span class="str">"The &lt;strong&gt;longest sequence of dependent activities&lt;/strong&gt; from project start to finish. Any delay on a critical path activity delays the whole project. Float = 0 on all critical path activities."</span>
+  }
+]</code></pre>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div><strong>Formatting tip:</strong> Bold the key term or core answer immediately at the start of the <code>a</code> field. This makes Study Mode more effective — the student sees the answer anchor before reading the detail.</div>
+      </div>
+    </section>
+
+    <!-- ════ 7. AI GENERATION ════ -->
+    <section id="ai">
+      <h2><span class="sec-num">Section 07</span>Generating Content with AI</h2>
+
+      <p>The fastest way to populate a new subject is to paste book chapters or notes into Claude (or any capable LLM) and ask it to generate JSON directly in the question/flashcard schema. Below are battle-tested prompts you can use or adapt.</p>
+
+      <h3 id="ai-questions">7.1 — Questions from a book chapter</h3>
+
+      <div class="ai-prompt">
+        <div class="ai-prompt-label">Prompt template — paste into Claude, ChatGPT, etc.</div>
+        <pre><code>You are an expert exam question writer. I will give you a passage from a textbook.
+Generate 15 exam-style multiple-choice questions based on the content below.
+
+Output a valid JSON array. Each question must use this exact schema:
+{
+  "d": 0,          // domain index — I will correct this after
+  "type": "single" or "multi",
+  "src": "TB",     // source code
+  "difc": "easy" | "med" | "hard",
+  "q": "question stem",
+  "opts": ["Option A text", "Option B text", "Option C text", "Option D text"],
+  "ans": [0],      // 0-based index of correct option(s)
+  "exp": "clear explanation of why the answer is correct and why the others are wrong"
+}
+
+Rules:
+- For "multi" questions, set "type": "multi" and include 2-3 correct answers in "ans"
+- Each explanation must be self-contained (assume reader cannot see the question)
+- Wrong options must be plausible — avoid obviously absurd distractors
+- Mix difficulty: aim for 5 easy, 7 medium, 3 hard
+- Output ONLY the JSON array — no prose before or after
+
+--- TEXTBOOK PASSAGE BELOW ---
+[PASTE YOUR CHAPTER TEXT HERE]</code></pre>
+      </div>
+
+      <p>Copy the output, save it as a <code>.json</code> file, and either:</p>
+      <ul>
+        <li>Paste its contents into <code>questions.json</code> under your bank key, or</li>
+        <li>Use the <strong>📁 Import</strong> button in the app header to load it directly in the browser without touching files.</li>
+      </ul>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div><strong>Batch by chapter:</strong> Generate questions per chapter and accumulate them. After review, paste all arrays into <code>questions.json</code> and correct the <code>d</code> (domain) field to match your config's domain indices.</div>
+      </div>
+
+      <h3 id="ai-flashcards">7.2 — Flashcards from a book</h3>
+
+      <div class="ai-prompt">
+        <div class="ai-prompt-label">Prompt template — flashcard generation</div>
+        <pre><code>You are creating study flashcards for an exam. Read the passage below and identify
+the 12 most important concepts, definitions, formulas, or rules a student must memorise.
+
+For each, create a flashcard as a JSON object:
+{
+  "d": 0,     // domain index — I will correct this
+  "q": "concise question or prompt (max 15 words)",
+  "a": "answer using HTML: wrap key terms in &lt;strong&gt;, secondary info in &lt;em&gt;"
+}
+
+Rules:
+- The "q" side should be a question, definition prompt, or 'What is X?' style prompt
+- The "a" side: lead with the key answer in &lt;strong&gt;&lt;/strong&gt;, then add context
+- Keep answers under 60 words
+- Output ONLY a JSON array — no other text
+
+--- PASSAGE ---
+[PASTE YOUR TEXT HERE]</code></pre>
+      </div>
+
+      <h3 id="ai-scenarios">7.3 — Scenario contexts</h3>
+
+      <div class="ai-prompt">
+        <div class="ai-prompt-label">Prompt template — scenario description</div>
+        <pre><code>Write a realistic exam scenario description for the following topic: [YOUR TOPIC].
+
+The description should:
+- Be 3-5 sentences long
+- Set up a concrete, believable situation a practitioner would face
+- Introduce 2-3 specific constraints or complications
+- Be written in second person ("You are...")
+- Not reveal answers to specific questions — just establish context
+
+Output plain text only.</code></pre>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div><strong>Quality review:</strong> Always review AI-generated questions before using them. Check that: (a) the correct answer is unambiguously correct, (b) wrong options are plausible but clearly wrong on reflection, (c) the explanation is accurate and educational.</div>
+      </div>
+    </section>
+
+    <!-- ════ 8. IMPORT ════ -->
+    <section id="import">
+      <h2><span class="sec-num">Section 08</span>Browser Import Feature</h2>
+
+      <p>The <strong>📁 Import</strong> button in the top header lets you load a JSON question file directly into the running app — without touching <code>questions.json</code> on disk and without restarting the server.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Prepare a JSON file</strong>
+            Either a plain array: <code>[{...question...}, {...question...}]</code><br>
+            Or a bank object: <code>{"mybankid": [{...}, {...}]}</code>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Click 📁 Import in the app header</strong>
+            A modal dialog opens.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Select your file</strong>
+            The app reads the file and shows a preview: <em>"✓ Ready to load 42 questions."</em>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Click "Load Questions"</strong>
+            The Question Bank, Quiz Mode, and all filters update instantly. Stats are reset for the new session.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Session only:</strong> Imported questions are not saved to disk. If you refresh the page, the app reloads from <code>questions.json</code>. To make questions permanent, paste them into <code>questions.json</code>.</div>
+      </div>
+
+      <p>This feature is ideal for:</p>
+      <ul>
+        <li>Testing AI-generated questions before committing them to the file</li>
+        <li>Sharing a question set with a student without giving them server access</li>
+        <li>Quick chapter-by-chapter study sessions using per-chapter JSON files</li>
+      </ul>
+    </section>
+
+    <!-- ════ 9. FEATURES ════ -->
+    <section id="features">
+      <h2><span class="sec-num">Section 09</span>App Features Reference</h2>
+
+      <h3>Question Bank</h3>
+      <p>The default view. All questions are grouped by domain and collapsed. Each domain can be expanded independently. Filter bar at the top lets you combine: domain, type (single/multi), source, difficulty, mastery level, and flagged status. The <em>Weak Zone Drill</em> button (in Quiz Mode → Intelligence panel) auto-selects the 25 questions you answered most incorrectly.</p>
+
+      <h3>Quiz Mode</h3>
+      <ul>
+        <li><strong>Generate Paper</strong> — pick domain focus, question type, difficulty, count, and time limit. Questions are weighted toward ones you've got wrong before.</li>
+        <li><strong>Instant Feedback</strong> — toggle on to see right/wrong immediately after each answer instead of at the end.</li>
+        <li><strong>Simulate Full Exam</strong> — generates exactly <code>full_exam_questions</code> questions (from config) allocated proportionally across domains by their weights, with the full exam timer.</li>
+        <li><strong>Results</strong> — score ring, per-domain breakdown, and a detailed review of every question with your answer vs. the correct one.</li>
+      </ul>
+
+      <h3>Scenario Mode</h3>
+      <p>Shows scenario cards, each with a descriptive context block and its associated questions in expandable accordions. You can reveal individual answers or all at once. The <em>Generate Quiz for this Scenario</em> button launches a quiz restricted to that scenario's questions.</p>
+
+      <h3>Flash Cards</h3>
+      <p>Card grid with domain tab filtering. Click a card to reveal the answer. Star cards to revisit. Mark as learned when confident. <strong>Study Mode</strong> presents cards one-by-one full-screen — navigate with arrow buttons and mark each card as "Got it" or skip.</p>
+
+      <h3>Intelligence Dashboard</h3>
+      <p>Shown at the top of Quiz Mode. Calculates a readiness score (0–100) using the weighted formula from <code>config.json → readiness</code>. Shows: overall coverage, per-domain accuracy bars, recent quiz spark-line, and a ranked list of weak domains with flagged questions.</p>
+
+      <h3>Progress Export / Import</h3>
+      <p>The <strong>⇅ Data</strong> button (header) opens a modal to export all quiz history, question stats, flashcard state, flagged questions, and preferences to a JSON file — and import them back later. Useful for backing up progress or transferring between devices.</p>
+
+      <h3>Dark Mode</h3>
+      <p>The <strong>🌙 Dark</strong> toggle in the header switches to a dark theme. Preference is saved to the browser.</p>
+    </section>
+
+    <!-- ════ 10. EXAMPLES ════ -->
+    <section id="examples">
+      <h2><span class="sec-num">Section 10</span>Subject Examples</h2>
+
+      <h3 id="ex-pmp">10.1 — PMP / PMBOK</h3>
+      <span class="code-label">config.json — PMP setup</span>
+      <pre><code>{
+  <span class="key">"app"</span>: {
+    <span class="key">"title"</span>: <span class="str">"PMP Exam Prep"</span>,
+    <span class="key">"logo_primary"</span>: <span class="str">"Project"</span>, <span class="key">"logo_accent"</span>: <span class="str">"Master"</span>,
+    <span class="key">"logo_suffix"</span>: <span class="str">"PMP Prep"</span>,
+    <span class="key">"version"</span>: <span class="str">"1"</span>,
+    <span class="key">"localStorage_prefix"</span>: <span class="str">"pmpprep_"</span>
+  },
+  <span class="key">"exam"</span>: {
+    <span class="key">"name"</span>: <span class="str">"Project Management Professional"</span>,
+    <span class="key">"code"</span>: <span class="str">"PMP"</span>,
+    <span class="key">"hero_title_line1"</span>: <span class="str">"Project"</span>,
+    <span class="key">"hero_title_accent"</span>: <span class="str">"Management"</span>,
+    <span class="key">"hero_title_line2"</span>: <span class="str">"Professional · PMP"</span>,
+    <span class="key">"hero_description"</span>: <span class="str">"Complete PMBOK 7 question bank across all performance domains."</span>,
+    <span class="key">"pass_score"</span>: <span class="num">65</span>,
+    <span class="key">"full_exam_questions"</span>: <span class="num">180</span>,
+    <span class="key">"full_exam_time_minutes"</span>: <span class="num">230</span>
+  },
+  <span class="key">"domains"</span>: [
+    { <span class="key">"name"</span>: <span class="str">"Stakeholders"</span>,      <span class="key">"weight"</span>: <span class="str">"10%"</span>, <span class="key">"color"</span>: <span class="str">"#c45e08"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Team"</span>,              <span class="key">"weight"</span>: <span class="str">"16%"</span>, <span class="key">"color"</span>: <span class="str">"#1a5fa8"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Development Approach"</span>, <span class="key">"weight"</span>: <span class="str">"8%"</span>, <span class="key">"color"</span>: <span class="str">"#1a7835"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Planning"</span>,           <span class="key">"weight"</span>: <span class="str">"11%"</span>, <span class="key">"color"</span>: <span class="str">"#6d28d9"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Project Work"</span>,       <span class="key">"weight"</span>: <span class="str">"9%"</span>,  <span class="key">"color"</span>: <span class="str">"#c8251e"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Delivery"</span>,           <span class="key">"weight"</span>: <span class="str">"23%"</span>, <span class="key">"color"</span>: <span class="str">"#0e7490"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Measurement"</span>,        <span class="key">"weight"</span>: <span class="str">"11%"</span>, <span class="key">"color"</span>: <span class="str">"#92400e"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Uncertainty"</span>,        <span class="key">"weight"</span>: <span class="str">"12%"</span>, <span class="key">"color"</span>: <span class="str">"#5b21b6"</span> }
+  ],
+  <span class="key">"sources"</span>: { <span class="str">"PMBOK"</span>: <span class="str">"PMBOK Guide"</span>, <span class="str">"ECO"</span>: <span class="str">"Exam Content Outline"</span>, <span class="str">"PP"</span>: <span class="str">"Past Papers"</span> },
+  <span class="key">"scenarios"</span>: [
+    { <span class="key">"title"</span>: <span class="str">"Hospital Expansion Project"</span>, <span class="key">"color"</span>: <span class="str">"#c45e08"</span>,
+      <span class="key">"domains"</span>: <span class="str">"Stakeholders · Planning · Delivery"</span>,
+      <span class="key">"description"</span>: <span class="str">"You are PM for a 24-month, $12M hospital expansion..."</span> }
+  ],
+  <span class="key">"banks"</span>: [{ <span class="key">"id"</span>: <span class="str">"primary"</span>, <span class="key">"label"</span>: <span class="str">"PMP Master Bank"</span> }],
+  <span class="key">"readiness"</span>: {
+    <span class="key">"weights"</span>: { <span class="key">"cumulative"</span>: <span class="num">0.55</span>, <span class="key">"recent"</span>: <span class="num">0.30</span>, <span class="key">"coverage"</span>: <span class="num">0.15</span> },
+    <span class="key">"verdicts"</span>: [
+      { <span class="key">"min"</span>: <span class="num">85</span>, <span class="key">"label"</span>: <span class="str">"EXAM READY"</span> }, { <span class="key">"min"</span>: <span class="num">70</span>, <span class="key">"label"</span>: <span class="str">"NEARLY THERE"</span> },
+      { <span class="key">"min"</span>: <span class="num">50</span>, <span class="key">"label"</span>: <span class="str">"IN PROGRESS"</span> },  { <span class="key">"min"</span>: <span class="num">0</span>,  <span class="key">"label"</span>: <span class="str">"EARLY STAGE"</span> }
+    ]
+  }
+}</code></pre>
+
+      <h3 id="ex-physics">10.2 — AP Physics (included example)</h3>
+      <p>The template ships with a working AP Physics configuration. Run it as-is to see the app in action, then replace the content with your subject.</p>
+
+      <h3 id="ex-math">10.3 — Mathematics / SAT Math</h3>
+      <span class="code-label">config.json — Mathematics sketch</span>
+      <pre><code>{
+  <span class="key">"app"</span>: { <span class="key">"title"</span>: <span class="str">"SAT Math Prep"</span>, <span class="key">"localStorage_prefix"</span>: <span class="str">"satmath_"</span> },
+  <span class="key">"exam"</span>: {
+    <span class="key">"pass_score"</span>: <span class="num">650</span>,            <span class="comment">// Interpret as SAT score out of 800</span>
+    <span class="key">"full_exam_questions"</span>: <span class="num">44</span>,
+    <span class="key">"full_exam_time_minutes"</span>: <span class="num">70</span>
+  },
+  <span class="key">"domains"</span>: [
+    { <span class="key">"name"</span>: <span class="str">"Algebra"</span>,                  <span class="key">"weight"</span>: <span class="str">"35%"</span>, <span class="key">"color"</span>: <span class="str">"#c45e08"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Advanced Maths"</span>,           <span class="key">"weight"</span>: <span class="str">"35%"</span>, <span class="key">"color"</span>: <span class="str">"#1a5fa8"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Problem-Solving &amp; Data"</span>,   <span class="key">"weight"</span>: <span class="str">"15%"</span>, <span class="key">"color"</span>: <span class="str">"#1a7835"</span> },
+    { <span class="key">"name"</span>: <span class="str">"Geometry &amp; Trigonometry"</span>,  <span class="key">"weight"</span>: <span class="str">"15%"</span>, <span class="key">"color"</span>: <span class="str">"#6d28d9"</span> }
+  ]
+}</code></pre>
+    </section>
+
+    <!-- ════ 11. TIPS ════ -->
+    <section id="tips">
+      <h2><span class="sec-num">Section 11</span>Tips &amp; Best Practices</h2>
+
+      <div class="card">
+        <h3 style="margin-top:0">Start small, grow iteratively</h3>
+        <p>Begin with 20–30 questions across all domains and a handful of flashcards. Verify the app loads correctly and the domain distribution looks right. Then expand chapter by chapter. It is much easier to catch a schema error early with 30 questions than at 300.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Balance domain distribution</h3>
+        <p>The Intelligence Dashboard and Exam Simulation both rely on having enough questions per domain. Aim to have at least 30–40 questions per domain for the readiness score to be meaningful. The per-domain coverage bars in the dashboard make imbalances obvious.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Write good explanations — they are the learning</h3>
+        <p>The explanation shown after revealing an answer is the most educational moment in the app. A good explanation:</p>
+        <ul>
+          <li>States <em>why</em> the correct answer is correct</li>
+          <li>Explains <em>why the plausible wrong answers are wrong</em></li>
+          <li>Adds one piece of context the question stem did not provide</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Use difficulty tags strategically</h3>
+        <p>Tag roughly 30% easy, 50% medium, 20% hard. This lets your student build confidence with easy questions, spend most time on medium, and use hard questions to test genuine mastery. The Quiz Mode difficulty filter and the Weak Zone Drill both leverage these tags.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Validate your JSON before refreshing</h3>
+        <p>A single missing comma in <code>questions.json</code> will prevent the app from loading. Use a JSON validator before saving:</p>
+        <ul>
+          <li>Online: paste into <a href="https://jsonlint.com" target="_blank">jsonlint.com</a></li>
+          <li>VS Code: it highlights JSON errors inline automatically</li>
+          <li>Command line: <code>python -c "import json; json.load(open('questions.json'))"</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Backup progress before updating question counts</h3>
+        <p>Question stats are stored by array index. If you add questions in the middle of the array (not at the end), existing per-question stats will be misaligned. Always <strong>append</strong> new questions to the end of each bank, and use the <strong>⇅ Data → Export</strong> feature to back up before any major restructure.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Running multiple subjects simultaneously</h3>
+        <p>You can run separate instances on different ports:</p>
+        <pre style="margin:0"><code>cd subject_physics &amp;&amp; python server.py 8080
+cd subject_pmp     &amp;&amp; python server.py 8081</code></pre>
+        <p style="margin-top:.6rem">Each subject gets its own browser tab. As long as each <code>config.json</code> has a unique <code>localStorage_prefix</code>, their data won't interfere.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  Exam Prep Template · Open the app at <a href="http://localhost:8080">http://localhost:8080</a> after running <code>python server.py</code>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--surface:#eef0f3;--card:#ffffff;--border:#dde1e7;--bh:#b8bfc9;--text:#1a1d23;--muted:#5a6274;--subtle:#9ba3b2;--acc:#c45e08;--acc2:#1a5fa8;--acc3:#1a7835;--acc4:#c8251e;--acc5:#6d28d9;--d1:#c45e08;--d2:#1a5fa8;--d3:#1a7835;--d4:#6d28d9;--d5:#c8251e;--cgood:#dcfce7;--cgoodborder:#16a34a;--cbad:#fee2e2;--cbadborder:#dc2626}
+body.dark{--bg:#0d1117;--surface:#161b22;--card:#1c2128;--border:#30363d;--bh:#484f58;--text:#e6edf3;--muted:#8b949e;--subtle:#6e7681;--cgood:#0d2818;--cgoodborder:#238636;--cbad:#2d1117;--cbadborder:#da3633}
+body.dark header{background:linear-gradient(135deg,#1c2128,#161b22)}
+body.dark .fc-filter-bar{background:#1c2128}
+body.dark .sc-stab.active{background:#1c2128}
+body.dark .qqopt:hover{background:#1c2128}
+body.dark .modal-box{background:#1c2128}
+body.dark .modal-exp{background:#161b22}
+body.dark .modal-opt.neutral{background:#161b22}
+body.dark .modal-opt.clickable:hover:not(.correct):not(.incorrect):not(.user-pick){border-color:var(--acc);background:#2a1f15}
+body.dark .modal-opt.user-pick{border-color:#4a90d9!important;background:#0d1f35!important}
+body.dark .modal-opt.user-pick .modal-optk{color:#4a90d9}
+body.dark .modal-ans-box.your{background:rgba(74,144,217,.12);border-color:rgba(74,144,217,.4)}
+body.dark .modal-header{border-bottom-color:#30363d}
+body.dark .qm-header{background:#161b22;border-bottom-color:#30363d}
+body.dark .qm-progwrap{background:#0d1117}
+body.dark .qm-body{background:#1c2128}
+body.dark .qm-nav{background:#161b22;border-top-color:#30363d}
+body.dark .qm-hints{background:#161b22;border-top-color:#30363d}
+body.dark .study-card{background:#1c2128}
+body.dark .study-answer{background:#0d2818;border-color:#238636}
+body.dark .fccard{background:#1c2128}
+body.dark .fccard.learned{background:#0d2818}
+body.dark .fcc-answer{background:#0d2818;border-color:#238636}
+body.dark .ansblock{background:#0d2818}
+body.dark .sc-qbody{background:#161b22}
+body.dark .sc-qitem-head{background:#1c2128}
+body.dark .sc-qitem-head:hover{background:#161b22}
+body.dark .sc-ans-block{background:#1c2128}
+body.dark .sc-act-btn{background:#1c2128;color:var(--text);border-color:var(--border)}
+body.dark .sc-act-btn:hover{background:#30363d}
+body.dark .sc-revbtn{background:#1c2128;color:var(--text);border-color:var(--border)}
+body.dark .sc-revbtn:hover{background:#30363d}
+body.dark .btnsec{border-color:var(--border);color:var(--text)}
+body.dark .btnsm{color:var(--muted);border-color:var(--border)}
+body.dark .btn-review-detail{color:var(--acc2);border-color:var(--acc2)}
+body.dark .revex{background:rgba(0,0,0,.2)}
+/* dark mode toggle button */
+.dark-toggle{background:transparent;border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:.82rem;color:var(--muted);transition:all .2s;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;white-space:nowrap}
+.dark-toggle:hover{border-color:var(--bh);color:var(--text)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{margin:0;padding:0;display:block}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+header{background:linear-gradient(135deg,#ffffff,#f0f2f6);border-bottom:2px solid var(--border);padding:0 2rem;position:sticky;top:0;z-index:100}
+.hi{width:100%;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--acc)}
+.nav{display:flex;gap:0;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ntab{padding:7px 13px;font-size:.8rem;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .2s;white-space:nowrap}
+.ntab:hover{color:var(--text);background:var(--border)}
+.ntab.active{background:var(--acc);color:#ffffff}
+.hero{max-width:1280px;margin:0 auto;padding:2.5rem 2rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.ht{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.1}
+.ht em{font-style:normal;color:var(--acc)}
+.hs{color:var(--muted);font-size:.9rem;margin-top:.6rem;max-width:480px}
+.stats{display:flex;gap:.75rem;flex-wrap:wrap}
+.schip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 18px;text-align:center;min-width:90px}
+.sn{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--acc);line-height:1}
+.sl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+.dleg{max-width:1280px;margin:0 auto 1.5rem;padding:0 2rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.dli{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.dli:hover{border-color:var(--bh);transform:translateY(-1px)}
+.ddot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.dln{font-size:.75rem;font-weight:700;line-height:1.3}
+.dlw{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:3px}
+.view{display:none;max-width:1280px;margin:0 auto;padding:0 2rem 4rem}
+.view.active{display:block}
+.dsec{margin-bottom:2rem}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;cursor:pointer;user-select:none;transition:all .2s}
+.dhead:hover{border-color:var(--bh)}
+.dhl{display:flex;align-items:center;gap:10px}
+.dbadge{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;padding:3px 9px;border-radius:4px;letter-spacing:.05em}
+.dtitle{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700}
+.dmeta{font-size:.78rem;color:var(--muted)}
+.dchev{font-size:1.1rem;color:var(--muted);transition:transform .25s}
+.dhead.open .dchev{transform:rotate(90deg)}
+.dbody{display:none;padding-top:.8rem}
+.dbody.open{display:block}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px;transition:border-color .2s}
+.qcard:hover{border-color:var(--bh)}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted)}
+.qtag{font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.04em}
+.qtag.single{background:#1a5fa8;color:#ffffff;border:none}
+.qtag.multi{background:#6d28d9;color:#ffffff;border:none}
+.qtag.easy{background:rgba(22,163,74,.15);color:#15803d;border:1px solid rgba(22,163,74,.3)}
+.qtag.med{background:rgba(217,119,6,.15);color:#b45309;border:1px solid rgba(217,119,6,.3)}
+.qtag.hard{background:rgba(220,38,38,.15);color:#b91c1c;border:1px solid rgba(220,38,38,.3)}
+.qsrc{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--subtle);padding:2px 6px;border:1px solid var(--border);border-radius:3px}
+.qtext{font-size:.93rem;line-height:1.65;margin-bottom:14px;color:var(--text)}
+.qopts{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.qopt{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid var(--border);border-radius:6px;font-size:.88rem;line-height:1.5;transition:background .15s}
+.qoptk{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;min-width:16px;color:var(--muted);padding-top:1px}
+.qacts{display:flex;gap:7px;align-items:center}
+.btnrev{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--border);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;text-transform:uppercase}
+.btnrev:hover{border-color:var(--acc);color:var(--acc)}
+.btnrev.open{border-color:var(--acc3);color:var(--acc3)}
+.ansblock{display:none;margin-top:12px;padding:12px 15px;border-radius:8px;border:1px solid #16a34a;background:#f0fdf4}
+.ansblock.open{display:block}
+.anslbl{font-family:'JetBrains Mono',monospace;font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc3);margin-bottom:5px}
+.anstxt{font-size:.87rem;color:var(--text);font-weight:700;margin-bottom:7px}
+.exp{font-size:.84rem;color:#374151;line-height:1.6}
+.exp strong{color:var(--acc3)}
+.exp code{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:3px;color:var(--acc2)}
+.dacts{display:flex;gap:7px;margin-bottom:.8rem;padding-left:2px}
+.btnsm{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:5px 12px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.04em}
+.btnsm:hover{border-color:var(--acc);color:var(--acc)}
+/* SEARCH */
+.srow{display:flex;gap:.8rem;margin-bottom:1.2rem;align-items:center;flex-wrap:wrap}
+.sinp{font-family:'JetBrains Mono',monospace;font-size:.82rem;padding:9px 14px;background:var(--card);border:1px solid var(--border);border-radius:7px;color:var(--text);outline:none;flex:1;min-width:200px}
+.sinp:focus{border-color:var(--acc)}
+.sinp::placeholder{color:var(--subtle)}
+.fsel{font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:9px 12px;background:var(--card);border:1px solid var(--border);border-radius:7px;color:var(--text);outline:none}
+.fsel:focus{border-color:var(--acc)}
+/* QUIZ */
+.qsetup{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;margin-bottom:1.8rem}
+.qsetup h2{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem}
+.qsetup p{color:var(--muted);font-size:.85rem;margin-bottom:1.2rem}
+.qctrls{display:flex;gap:.8rem;align-items:flex-end;flex-wrap:wrap}
+.cg{display:flex;flex-direction:column;gap:5px}
+.cg label{font-family:'JetBrains Mono',monospace;font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cg select,.cg input{font-family:'JetBrains Mono',monospace;font-size:.82rem;padding:7px 11px;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;min-width:150px}
+.cg select:focus,.cg input:focus{border-color:var(--acc)}
+.btnpri{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 24px;border-radius:7px;border:none;background:var(--acc);color:#ffffff;cursor:pointer;transition:all .2s;align-self:flex-end}
+.btnpri:hover{opacity:.85;transform:translateY(-1px)}
+.btnsec{font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 24px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:all .2s}
+.btnsec:hover{border-color:var(--text)}
+
+.qhbar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:10px 10px 0 0;padding:12px 18px;flex-wrap:wrap;gap:.8rem;margin-bottom:0}
+.qirow{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.qii{display:flex;align-items:center;gap:6px}
+.qil{font-family:'JetBrains Mono',monospace;font-size:.67rem;text-transform:uppercase;color:var(--muted)}
+.qiv{font-family:'JetBrains Mono',monospace;font-size:.87rem;font-weight:700;color:var(--text)}
+#timer{color:var(--acc)}
+.pwrap{background:var(--border);border-radius:0 0 4px 4px;height:5px;margin-bottom:0}
+.pfill{height:100%;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.quiz-sticky{position:sticky;top:62px;z-index:90;margin-bottom:1.5rem;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.qqcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.qqnum{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);margin-bottom:8px}
+.qqtype{font-family:'JetBrains Mono',monospace;font-size:.62px;padding:2px 8px;border-radius:3px;display:inline-block;margin-bottom:7px;font-size:.62rem}
+.qqtype.single{background:rgba(88,166,255,.15);color:var(--acc2);border:1px solid rgba(88,166,255,.3)}
+.qqtype.multi{background:rgba(188,140,255,.15);color:var(--acc5);border:1px solid rgba(188,140,255,.3)}
+.qqtext{font-size:.93rem;line-height:1.65;margin-bottom:12px}
+.qqopt{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.88rem;line-height:1.5;margin-bottom:7px;transition:all .15s;user-select:none}
+.qqopt:hover{border-color:var(--acc);background:#fff5ee}
+.qqopt.selected{border-color:#1a5fa8;background:#e8f0fb}
+.qqopt.selected .qqoptk{color:#1a5fa8}
+.qqopt.correct{border-color:#16a34a!important;background:#dcfce7!important}
+.qqopt.incorrect{border-color:#dc2626!important;background:#fee2e2!important}
+.qqoptk{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;min-width:16px;color:var(--muted);padding-top:1px}
+.subrow{display:flex;gap:.8rem;margin-top:1.8rem;align-items:center;justify-content:center}
+#quiz-results{display:none}
+.rescard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;text-align:center;margin-bottom:1.5rem}
+.sring{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--acc) var(--p,0deg),var(--border) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem}
+.sinner{width:88px;height:88px;background:#ffffff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spct{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900}
+.ssub{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)}
+.sverd{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:.4rem}
+.pass{color:var(--acc3)}.fail{color:var(--acc4)}
+.sdet{color:var(--muted);font-size:.88rem}
+.rbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin-bottom:1.5rem}
+.rbcard{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:12px 16px}
+.rbdom{font-size:.78rem;font-weight:700;margin-bottom:3px}
+.rbsc{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700}
+.rbbar{height:4px;background:var(--border);border-radius:2px;margin-top:7px}
+.rbfill{height:100%;border-radius:2px;transition:width .5s}
+.revq{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:18px 20px;margin-bottom:10px}
+.revst{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:3px 9px;border-radius:4px;margin-bottom:9px;font-weight:700}
+.cst{background:rgba(63,185,80,.15);color:var(--acc3);border:1px solid var(--cgoodborder)}
+.wst{background:rgba(255,123,114,.15);color:var(--acc4);border:1px solid var(--cbadborder)}
+.revqt{font-size:.9rem;margin-bottom:8px;line-height:1.6}
+.rarow{display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem}
+.rab{padding:7px 11px;border-radius:5px;flex:1;min-width:160px}
+.ray{background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.3)}
+.rac{background:rgba(63,185,80,.1);border:1px solid var(--cgoodborder)}
+.ral{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;margin-bottom:3px;color:var(--muted)}
+.rav{font-weight:700}
+.revex{margin-top:9px;font-size:.82rem;color:#374151;line-height:1.6;padding:9px 12px;background:rgba(255,255,255,.02);border-radius:5px;border-left:3px solid var(--acc)}
+@media(max-width:900px){.dleg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.dleg{grid-template-columns:1fr 1fr};header{padding:0 1rem};.view{padding:0 1rem 4rem};.hero{padding:1.5rem 1rem 1rem}}
+@media(max-width:480px){.dleg{grid-template-columns:1fr}}
+
+/* ── Instant Feedback toggle ── */
+.instant-feedback-label{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);cursor:pointer;user-select:none;padding:9px 0;align-self:flex-end}
+.instant-feedback-label input{accent-color:var(--acc);cursor:pointer}
+
+/* ── Bank Flag button ── */
+.btn-flag{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:5px 10px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;letter-spacing:.03em}
+.btn-flag:hover{border-color:#f59e0b;color:#d97706}
+.btn-flag.flagged{border-color:#f59e0b;background:#fef3c7;color:#d97706;font-weight:700}
+
+/* ── Domain jump mini-nav ── */
+.domain-jumpnav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:5px;opacity:0;pointer-events:none;transition:opacity .25s}
+.domain-jumpnav.visible{opacity:1;pointer-events:all}
+.djn-btn{width:34px;height:34px;border-radius:50%;border:2px solid;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#fff;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.djn-btn:hover{transform:scale(1.15)}
+body.dark .djn-btn{background:#1c2128}
+
+/* ── Heatmap bar in history ── */
+.hist-heatmap{display:flex;gap:2px;margin-top:4px}
+.hist-hbar{height:5px;border-radius:2px;flex:1;min-width:18px}
+
+/* ── Version toast ── */
+.version-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1d23;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:10px 20px;border-radius:8px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;transition:opacity .4s}
+.version-toast.hide{opacity:0;pointer-events:none}
+
+/* ── Flash Cards v2 ── */
+#view-cards{padding:0}
+.fc-header{background:#1a1d23;color:#fff;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:62px;z-index:90}
+.fc-header-logo{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.08em;color:#fff}
+.fc-header-logo span{color:#f0883e}
+.fc-progress-wrap{display:flex;align-items:center;gap:12px}
+.fc-progbar{width:120px;height:6px;background:#3a3f4a;border-radius:3px;overflow:hidden}
+.fc-progfill{height:100%;background:#f0883e;border-radius:3px;transition:width .4s}
+.fc-prog-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#adb5bd}
+.fc-study-btn{background:#f0883e;color:#fff;border:none;border-radius:6px;padding:7px 16px;font-size:.78rem;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s}
+.fc-study-btn:hover{background:#d97040}
+.fc-filter-bar{background:#fff;border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0;position:sticky;top:118px;z-index:89}
+.fc-dtabs{display:flex;gap:0}
+.fc-dtab{padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.06em;cursor:pointer;border:none;background:transparent;color:#5a6274;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.fc-dtab:hover{color:var(--text)}
+.fc-dtab.active{color:var(--text);border-bottom-color:var(--text)}
+.fc-tools{display:flex;gap:6px;align-items:center;padding:8px 0}
+.fc-tool-btn{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .2s;white-space:nowrap}
+.fc-tool-btn:hover{border-color:var(--bh);color:var(--text)}
+.fc-tool-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+.fc-stats-bar{max-width:1280px;margin:0 auto;padding:10px 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fc-stats-left{display:flex;gap:18px;font-size:.78rem}
+.fc-stat{display:flex;align-items:center;gap:5px}
+.fc-stat-dot{width:8px;height:8px;border-radius:50%}
+.fc-stats-right{display:flex;gap:8px}
+.fc-count{color:#5a6274;font-size:.78rem}
+.fc-action-btn{padding:5px 14px;font-size:.72rem;font-weight:600;font-family:'JetBrains Mono',monospace;border-radius:5px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);transition:all .2s}
+.fc-action-btn:hover{background:var(--surface)}
+.fc-action-btn.danger{border-color:#dc2626;color:#dc2626}
+.fc-action-btn.danger:hover{background:#fee2e2}
+.fc-grid{max-width:1280px;margin:0 auto;padding:16px 2rem 4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.fccard{background:#fff;border:1px solid var(--border);border-radius:10px;cursor:pointer;user-select:none;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s;position:relative;min-height:180px}
+.fccard:hover{border-color:var(--bh);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.fccard.learned{border-color:#16a34a;background:#f0faf4}
+.fccard.starred{border-color:#f59e0b}
+.fcc-top{padding:12px 14px 8px;display:flex;align-items:center;justify-content:space-between}
+.fcc-badge{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.05em}
+.fcc-actions{display:flex;gap:4px}
+.fcc-btn{width:26px;height:26px;border-radius:5px;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--muted);transition:all .2s}
+.fcc-btn:hover{border-color:var(--bh);color:var(--text)}
+.fcc-btn.star-on{border-color:#f59e0b;background:#fef3c7;color:#d97706}
+.fcc-btn.check-on{border-color:#16a34a;background:#dcfce7;color:#16a34a}
+.fcc-body{flex:1;padding:0 14px 10px;display:flex;flex-direction:column;justify-content:center}
+.fcc-q{font-size:.85rem;font-weight:700;line-height:1.45;color:var(--text)}
+.fcc-reveal{padding:10px 14px;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.05em;text-align:center;transition:background .2s}
+.fccard:hover .fcc-reveal{background:var(--surface)}
+.fcc-answer{display:none;padding:12px 14px;border-top:1px solid #b6e4c9;background:#f0faf4;border-radius:0 0 9px 9px;font-size:.82rem;line-height:1.55;color:var(--text)}
+.fccard.open .fcc-answer{display:block}
+.fccard.open .fcc-reveal{display:none}
+/* Study mode overlay */
+.study-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;align-items:center;justify-content:center}
+.study-overlay.open{display:flex}
+.study-card{background:#fff;border-radius:16px;width:min(680px,94vw);min-height:340px;display:flex;flex-direction:column;padding:32px 36px;position:relative}
+.study-nav{position:absolute;top:16px;right:16px;display:flex;gap:8px;align-items:center}
+.study-close{background:transparent;border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:.78rem;color:var(--muted)}
+.study-close:hover{background:var(--surface)}
+.study-counter{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
+.study-badge-row{margin-bottom:16px}
+.study-q{font-size:1.1rem;font-weight:700;line-height:1.5;color:var(--text);flex:1}
+.study-hint{margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.05em;text-align:center;cursor:pointer}
+.study-hint:hover{color:var(--text)}
+.study-answer{display:none;margin-top:20px;padding:16px;background:#f0faf4;border:1px solid #b6e4c9;border-radius:8px;font-size:.88rem;line-height:1.6}
+.study-answer.open{display:block}
+.study-footer{display:flex;gap:10px;margin-top:20px;justify-content:center}
+.study-fbtn{padding:9px 24px;border-radius:7px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.study-fbtn.skip{background:var(--surface);color:var(--text)}
+.study-fbtn.skip:hover{background:var(--border)}
+.study-fbtn.got-it{background:#16a34a;color:#fff}
+.study-fbtn.got-it:hover{background:#15803d}
+.study-prev-btn,.study-next-btn{position:absolute;top:50%;transform:translateY(-50%);background:#fff;border:1px solid var(--border);border-radius:8px;width:36px;height:52px;cursor:pointer;font-size:1.1rem;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.study-prev-btn{left:-52px}.study-next-btn{right:-52px}
+.study-prev-btn:hover,.study-next-btn:hover{border-color:var(--bh);color:var(--text)}
+.fc-empty{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:.9rem}
+
+/* ── Scenarios Tab ── */
+.sc-filter-bar{background:var(--card);border-bottom:1px solid var(--border);padding:0 2rem;overflow-x:auto;white-space:nowrap}
+.sc-stabs{display:inline-flex;gap:0}
+.sc-stab{padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.05em;cursor:pointer;border:none;background:transparent;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.sc-stab:hover{color:var(--text)}
+.sc-stab.active{color:var(--text);border-bottom-color:var(--text);background:#f8f9fa}
+.sc-block{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:24px;overflow:hidden}
+.sc-block-header{padding:20px 24px 16px;border-left:4px solid}
+.sc-block-tag{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.sc-q-count{font-size:.65rem;font-weight:700;padding:2px 10px;border-radius:20px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.sc-block-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:4px}
+.sc-block-doms{font-size:.78rem;color:var(--muted)}
+.sc-block-desc{padding:0 24px 18px;font-size:.875rem;line-height:1.65;color:#374151;border-bottom:1px solid var(--border);margin-top:8px}
+.sc-block-actions{padding:14px 24px;display:flex;gap:10px;align-items:center;background:var(--surface)}
+.sc-act-btn{padding:7px 18px;border-radius:6px;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);transition:all .2s}
+.sc-act-btn:hover{background:var(--border)}
+.sc-quiz-btn{background:transparent;border:1px solid;padding:7px 18px;border-radius:6px;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;cursor:pointer;transition:all .2s}
+.sc-quiz-btn:hover{opacity:.8}
+.sc-questions{padding:0 24px 8px}
+.sc-qitem{border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;margin-top:10px}
+.sc-qitem-head{padding:12px 16px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:var(--card)}
+.sc-qitem-head:hover{background:var(--surface)}
+.sc-qnum{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);min-width:60px;padding-top:2px}
+.sc-qtag{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.04em;min-width:fit-content;margin-top:1px}
+.sc-qtag.single{background:#1a5fa8;color:#ffffff;border:none}
+.sc-qtag.multi{background:#6d28d9;color:#ffffff;border:none}
+.sc-qtag.easy{background:rgba(22,163,74,.15);color:#15803d;border:1px solid rgba(22,163,74,.3)}
+.sc-qtag.med{background:rgba(217,119,6,.15);color:#b45309;border:1px solid rgba(217,119,6,.3)}
+.sc-qtag.hard{background:rgba(220,38,38,.15);color:#b91c1c;border:1px solid rgba(220,38,38,.3)}
+.sc-qtext{font-size:.85rem;font-weight:600;line-height:1.4;flex:1}
+.sc-qchev{color:var(--muted);font-size:.9rem;margin-left:auto;transition:transform .2s;padding-top:2px;min-width:16px;text-align:center}
+.sc-qitem.open .sc-qchev{transform:rotate(90deg)}
+.sc-qbody{display:none;padding:14px 16px;border-top:1px solid var(--border);background:var(--surface)}
+.sc-qitem.open .sc-qbody{display:block}
+.sc-qopts{list-style:none;margin:8px 0 12px}
+.sc-qopts li{display:flex;align-items:flex-start;gap:8px;padding:6px 10px;border-radius:5px;margin-bottom:4px;font-size:.82rem;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.sc-qopts li:hover{background:var(--border)}
+.sc-qopts li.correct{background:#dcfce7;border-color:#16a34a}
+.sc-qopts li.incorrect{background:#fee2e2;border-color:#dc2626}
+.sc-optk{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;min-width:18px;color:var(--muted);padding-top:1px}
+.sc-ans-block{display:none;margin-top:8px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:7px;font-size:.82rem;line-height:1.55}
+.sc-ans-block.open{display:block}
+.sc-ans-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sc-ans-val{font-weight:700;color:var(--acc3);margin-bottom:6px}
+.sc-revbtn{display:inline-flex;padding:5px 12px;border-radius:5px;font-size:.72rem;font-weight:600;font-family:'JetBrains Mono',monospace;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);margin-top:8px;transition:all .2s}
+.sc-revbtn:hover{background:var(--surface)}
+
+/* ── Review Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:14px;width:100%;max-width:1080px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);transform:translateY(16px);transition:transform .2s}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-header{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-shrink:0}
+.modal-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--text)}
+.modal-close{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:1.1rem;color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.modal-close:hover{border-color:var(--bh);color:var(--text)}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1}
+.modal-qtext{font-size:1.08rem;line-height:1.7;color:var(--text);margin-bottom:16px;font-weight:600}
+.modal-opts{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.modal-opt{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border-radius:6px;font-size:1rem;line-height:1.5;border:1px solid var(--border)}
+.modal-opt.user-pick{border-color:#1a5fa8;background:#e8f0fb}
+.modal-opt.correct{border-color:#16a34a!important;background:#dcfce7!important}
+.modal-opt.incorrect{border-color:#dc2626!important;background:#fee2e2!important}
+.modal-opt.neutral{background:var(--surface)}
+.modal-optk{font-family:'JetBrains Mono',monospace;font-size:.84rem;font-weight:700;min-width:18px;padding-top:1px;color:var(--muted)}
+.modal-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.modal-section-label{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:7px}
+.modal-ans-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.modal-ans-box{padding:8px 14px;border-radius:6px;font-size:.96rem;flex:1;min-width:140px}
+.modal-ans-box.your{background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.35)}
+.modal-ans-box.correct-ans{background:rgba(63,185,80,.1);border:1px solid var(--cgoodborder)}
+.modal-ans-lbl{font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;margin-bottom:3px;color:var(--muted)}
+.modal-ans-val{font-weight:700;font-size:1.02rem}
+.modal-exp{font-size:1rem;color:#374151;line-height:1.65;padding:12px 15px;background:#fafbfc;border:1px solid var(--border);border-left:3px solid var(--acc);border-radius:6px}
+.modal-exp strong{color:var(--acc3)}
+.modal-exp code{font-family:'JetBrains Mono',monospace;font-size:.9rem;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:3px;color:var(--acc2)}
+.modal-nav{padding:14px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:10px}
+.modal-nav-info{font-family:'JetBrains Mono',monospace;font-size:.84rem;color:var(--muted)}
+.modal-nav-btns{display:flex;gap:7px}
+.btn-modal-nav{font-family:'JetBrains Mono',monospace;font-size:.84rem;font-weight:700;padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:all .2s;letter-spacing:.04em}
+.btn-modal-nav:hover{border-color:var(--acc);color:var(--acc)}
+.btn-modal-nav:disabled{opacity:.35;pointer-events:none}
+.btn-review-detail{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:5px 13px;border-radius:5px;border:1px solid var(--acc2);background:transparent;color:var(--acc2);cursor:pointer;transition:all .2s;text-transform:uppercase;white-space:nowrap}
+.btn-review-detail:hover{background:var(--acc2);color:#fff}
+.incorrect-only-toggle{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);cursor:pointer;user-select:none}
+.incorrect-only-toggle input{accent-color:var(--acc);cursor:pointer}
+/* Option formatting */
+.opt-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.opt-steps li{display:flex;align-items:baseline;gap:7px;line-height:1.5}
+.opt-step-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;color:var(--acc);background:rgba(196,94,8,.1);border:1px solid rgba(196,94,8,.25);border-radius:3px;padding:0 5px;min-width:22px;text-align:center;flex-shrink:0;margin-top:1px}
+.opt-semi{display:flex;flex-direction:column;gap:5px;margin:2px 0 0}
+.opt-semi-item{display:flex;align-items:baseline;gap:6px;line-height:1.5}
+.opt-semi-bullet{color:var(--muted);font-size:.7rem;flex-shrink:0;margin-top:1px}
+.opt-emdash-rest{display:block;color:var(--muted);font-size:.84em;margin-top:3px;padding-left:2px}
+.opt-emdash-dash{color:var(--bh);margin-right:3px}
+.qm-header{padding:14px 20px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap}
+.qm-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qm-header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.qm-q-label{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;color:var(--text)}
+.qm-type-badge{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.07em;padding:3px 10px;border-radius:4px;text-transform:uppercase}
+.qm-type-badge.single{background:#1a5fa8;color:#ffffff;border:none}
+.qm-type-badge.multi{background:#6d28d9;color:#ffffff;border:none}
+.qm-type-badge.easy{background:rgba(22,163,74,.15);color:#15803d;border:1px solid rgba(22,163,74,.3)}
+.qm-type-badge.med{background:rgba(217,119,6,.15);color:#b45309;border:1px solid rgba(217,119,6,.3)}
+.qm-type-badge.hard{background:rgba(220,38,38,.15);color:#b91c1c;border:1px solid rgba(220,38,38,.3)}
+.qm-domain{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--muted);white-space:nowrap}
+.qm-timer{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--acc)}
+.qm-answered{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted)}
+.qm-progwrap{height:4px;background:var(--border);flex-shrink:0}
+.qm-progfill{height:100%;background:linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899);transition:width .35s ease}
+.qm-body{padding:22px 24px;overflow-y:auto;flex:1;min-height:0}
+.qm-stat-badge{margin-bottom:10px;min-height:20px}
+.qm-nav{padding:14px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:8px}
+.qm-next{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.qm-next:hover{opacity:.85!important}
+.qm-next:disabled{background:var(--border)!important;color:var(--muted)!important;border-color:var(--border)!important;opacity:1!important}
+.qm-submit-btn{background:var(--acc3)!important;color:#fff!important;border-color:var(--acc3)!important;font-size:.72rem!important}
+.qm-submit-btn:hover{opacity:.85!important}
+.qm-instant-exp{margin-top:14px;animation:fadeIn .2s ease}
+.qm-instant-label{font-family:'JetBrains Mono',monospace;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:7px}
+.modal-opt.clickable{cursor:pointer;transition:all .15s}
+.modal-opt.clickable:hover:not(.correct):not(.incorrect){border-color:var(--acc);background:#fff5ee}
+.modal-opt.user-pick{border-color:#1a5fa8!important;background:#e8f0fb!important}
+.modal-opt.user-pick .modal-optk{color:#1a5fa8}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Intelligence Dashboard ── */
+.intel-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.8rem;margin-bottom:1.8rem}
+.intel-panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.6rem}
+.intel-panel-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.intel-panel-title span{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(196,94,8,.12);color:var(--acc);border:1px solid rgba(196,94,8,.25);letter-spacing:.05em;text-transform:uppercase}
+.intel-readiness-bar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.4rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.intel-rb-score{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1;min-width:70px}
+.intel-rb-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+.intel-rb-track{flex:1;min-width:180px}
+.intel-rb-wrap{height:10px;background:var(--border);border-radius:5px;overflow:hidden;margin-bottom:6px}
+.intel-rb-fill{height:100%;border-radius:5px;transition:width .6s ease}
+.intel-rb-legend{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)}
+.intel-rb-verdict{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+/* Coverage row */
+.intel-cov-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.4rem;margin-bottom:1rem}
+.intel-cov-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;flex-wrap:wrap;gap:.4rem}
+.intel-cov-title{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.intel-cov-nums{display:flex;gap:1.2rem;flex-wrap:wrap}
+.intel-cov-num{text-align:center}
+.intel-cov-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;line-height:1}
+.intel-cov-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:1px}
+.intel-cov-bar-wrap{height:14px;background:var(--border);border-radius:7px;overflow:hidden;display:flex}
+.intel-cov-seg-att{height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:7px 0 0 7px;transition:width .6s ease;position:relative}
+.intel-cov-seg-fresh{height:100%;background:linear-gradient(90deg,#6366f1,#a5b4fc);transition:width .6s ease}
+.intel-cov-bar-legend{display:flex;gap:1rem;margin-top:5px;flex-wrap:wrap}
+.intel-cov-leg-item{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)}
+.intel-cov-leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+/* Domain coverage mini-bars */
+.intel-dcov-row{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:.75rem}
+.intel-dcov-label{min-width:22px;font-weight:700}
+.intel-dcov-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;display:flex}
+.intel-dcov-att{height:100%;background:#16a34a;border-radius:3px 0 0 3px}
+.intel-dcov-fresh{height:100%;background:#6366f1}
+.intel-dcov-pct{font-family:'JetBrains Mono',monospace;font-size:.63rem;min-width:34px;text-align:right;color:var(--muted)}
+/* Grid cards */
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:700px){.intel-grid{grid-template-columns:1fr}}
+.intel-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:1rem 1.2rem}
+.intel-card-label{font-family:'JetBrains Mono',monospace;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.7rem}
+.intel-dbar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.intel-dbar-name{font-size:.75rem;font-weight:700;min-width:22px;color:var(--muted)}
+.intel-dbar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.intel-dbar-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.intel-dbar-pct{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;min-width:38px;text-align:right}
+.intel-dbar-qs{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);min-width:36px;text-align:right}
+.intel-spark{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:4px}
+.intel-spark-bar{flex:1;border-radius:2px 2px 0 0;min-width:10px;transition:height .4s ease;cursor:default;position:relative}
+.intel-spark-bar:hover::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:var(--text);color:var(--card);font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:2px 7px;border-radius:4px;white-space:nowrap;pointer-events:none;z-index:10}
+.intel-weak-item{display:flex;align-items:flex-start;gap:7px;padding:5px 0;border-bottom:1px solid var(--border);font-size:.82rem;line-height:1.45}
+.intel-weak-item:last-child{border-bottom:none}
+.intel-weak-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.intel-weak-pct{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;min-width:32px;text-align:right;padding-top:1px}
+.intel-rec{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.intel-rec:last-child{border-bottom:none}
+.intel-rec-icon{font-size:1rem;flex-shrink:0;padding-top:1px}
+.intel-rec-body{flex:1}
+.intel-rec-title{font-size:.83rem;font-weight:700;color:var(--text)}
+.intel-rec-sub{font-size:.76rem;color:var(--muted);margin-top:1px}
+.intel-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.intel-chip{font-family:'JetBrains Mono',monospace;font-size:.63rem;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
+.intel-nodata{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.88rem}
+.intel-nodata strong{display:block;font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--text);margin-bottom:.3rem}
+</style>
+<script src="app.js"></script>
+
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="logo" style="white-space:nowrap;font-size:1rem;flex-shrink:0">Exam <span>Prep</span> · <span id="logo-stats" style="font-size:.9em;opacity:.8">…</span></div>
+    <div style="display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end">
+    <span id="streak-badge"></span>
+    <span id="active-bank-label" style="font-size:.7rem;color:var(--muted);padding:3px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace;white-space:nowrap">loading…</span>
+    <button class="dark-toggle" onclick="openImportQModal()" title="Load questions from a JSON file">📁 Import</button>
+    <button class="dark-toggle" id="data-io-btn" onclick="openDataModal()" title="Export / Import progress data">⇅ Data</button>
+    <button class="dark-toggle" id="dark-toggle-btn" onclick="toggleDark()" title="Toggle dark mode">🌙 Dark</button>
+    <div class="nav">
+      <button class="ntab active" onclick="switchView('bank')">Question Bank</button>
+      <button class="ntab" onclick="switchView('quiz')">Quiz Mode</button>
+      <button class="ntab" data-view="scenarios" onclick="switchView('scenarios')">Scenarios</button>
+      <button class="ntab" onclick="switchView('cards')">Flash Cards</button>
+      <button class="ntab" id="ntab-mindmap" onclick="openMindmapModal()" style="background:transparent;border-left:1px solid var(--border)">Mind Map</button>
+    </div>
+  </div>
+    </div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1 class="ht" id="hero-title">Exam <em>Prep</em><br>Loading…</h1>
+    <p class="hs" id="hero-desc">Loading exam configuration…</p>
+  </div>
+  <div class="stats" id="stats-row"></div>
+</div>
+<div class="dleg" id="domain-legend"></div>
+
+<div id="view-bank" class="view active">
+  <div class="srow">
+    <input class="sinp" id="search-input" type="text" placeholder="Search questions, topics, keywords…" oninput="filterBank()">
+    <select class="fsel" id="filter-domain" onchange="filterBank()">
+      <option value="">All Domains</option>
+      <!-- populated by populateDynamicDOM() from config.domains -->
+    </select>
+    <select class="fsel" id="filter-type" onchange="filterBank()">
+      <option value="">All Types</option>
+      <option value="single">Single Choice</option>
+      <option value="multi">Multi Select</option>
+    </select>
+    <select class="fsel" id="filter-src" onchange="filterBank()">
+      <option value="">All Sources</option>
+      <!-- populated by populateDynamicDOM() from config.sources -->
+    </select>
+    <select class="fsel" id="filter-flagged" onchange="filterBank()">
+      <option value="">All Questions</option>
+      <option value="flagged">⚑ Flagged Only</option>
+    </select>
+    <button class="btnsm" onclick="revealAll()">Reveal All</button>
+    <button class="btnsm" onclick="hideAll()">Hide All</button>
+  </div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:.8rem;padding-left:2px" id="bank-count-label">Loading questions…</div>
+  <div id="bank-content"></div>
+</div>
+
+<div id="view-quiz" class="view">
+  <div class="qsetup">
+    <h2>Generate a Practice Paper</h2>
+    <p>Questions are drawn randomly from the full bank. Configure your session below.</p>
+    <div class="qctrls">
+      <div class="cg" id="bank-selector-group"><label>Question Bank</label>
+        <select id="bank-selector" onchange="onBankChange(this)">
+          <!-- populated by populateDynamicDOM() from config.banks -->
+        </select>
+      </div>
+      <div class="cg"><label>Domain Focus</label>
+        <select id="qdom">
+          <option value="all">All Domains (Weighted)</option>
+          <!-- populated by populateDynamicDOM() from config.domains -->
+        </select>
+      </div>
+      <div class="cg"><label>Question Type</label>
+        <select id="qtype">
+          <option value="all">All Types</option>
+          <option value="single">Single Choice</option>
+          <option value="multi">Multiple Choice</option>
+        </select>
+      </div>
+      <div class="cg"><label>Difficulty</label>
+        <select id="qdiff">
+          <option value="all">All</option>
+          <option value="easy">Easy Only</option>
+          <option value="med">Medium Only</option>
+          <option value="hard">Hard Only</option>
+        </select>
+      </div>
+      <div class="cg"><label>Questions</label>
+        <input type="number" id="qcount" value="30" min="5" max="377">
+      </div>
+      <div class="cg"><label>Time (min, 0=untimed)</label>
+        <input type="number" id="qtime" value="60" min="0" max="240">
+      </div>
+      <button class="btnpri" onclick="generateQuiz()">Generate Paper</button>
+      <label class="instant-feedback-label"><input type="checkbox" id="instant-feedback" onchange="localStorage.setItem(lsKey('instant_feedback'),this.checked?'1':'0')"> Instant Feedback</label>
+      <button class="btnpri exam-sim-btn" onclick="launchExamSimulation()">Simulate Full Exam</button>
+    </div>
+  </div>
+
+  <div id="intel-dashboard" class="intel-panel">
+    <div class="intel-panel-header">
+      <div class="intel-panel-title">📊 Exam Readiness Intelligence <span>Live</span></div>
+      <button class="btnsm" onclick="renderIntelDashboard()">↻ Refresh</button>
+    </div>
+    <div id="intel-body"><div class="intel-nodata"><strong>No data yet</strong>Complete your first quiz to unlock readiness analytics.</div></div>
+  </div>
+
+  <div id="quiz-history-panel" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.8rem;margin-bottom:1.8rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem">
+      <h3 style='font-family:"Playfair Display",serif;font-size:1rem;font-weight:700'>Recent Quiz History</h3>
+      <button class="btnsm" onclick="clearQuizHistory()">Clear History</button>
+    </div>
+    <div id="quiz-history-list"><div style="font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--muted)">No quiz attempts yet.</div></div>
+  </div>
+
+
+
+  <div id="quiz-results">
+    <div class="rescard" id="res-summary"></div>
+    <div class="rbgrid" id="res-breakdown"></div>
+    <div style="display:flex;gap:.8rem;justify-content:center;margin-bottom:1.2rem">
+      <button class="btnsec" onclick="restartQuiz()">New Quiz</button>
+      <button class="btnpri" id="btn-retry-incorrect" onclick="retryIncorrect()" style="display:none">Retry Incorrect</button>
+    </div>
+    <div id="res-review"></div>
+  </div>
+</div>
+
+<div id="view-cards" class="view">
+  <!-- sticky header -->
+  <div class="fc-header">
+    <div class="fc-header-logo">Exam <span>Prep</span> · Flash Cards</div>
+    <div class="fc-progress-wrap">
+      <div class="fc-progbar"><div class="fc-progfill" id="fc-progfill"></div></div>
+      <span class="fc-prog-label" id="fc-prog-label">0 / 0 learned</span>
+      <button class="fc-study-btn" onclick="openStudyMode()">▶ STUDY MODE</button>
+    </div>
+  </div>
+  <!-- domain tabs + tools -->
+  <div class="fc-filter-bar">
+    <div class="fc-dtabs" id="fc-dtabs">
+      <!-- populated by populateDynamicDOM() from config.domains -->
+      <button class="fc-dtab active" data-d="" onclick="setFcDomain(this,'')">ALL</button>
+    </div>
+    <div class="fc-tools">
+      <button class="fc-tool-btn" id="fc-btn-shuffle" onclick="toggleFcFilter('shuffle')">⇄ SHUFFLE</button>
+      <button class="fc-tool-btn" id="fc-btn-unseen" onclick="toggleFcFilter('unseen')">● UNSEEN ONLY</button>
+      <button class="fc-tool-btn" id="fc-btn-starred" onclick="toggleFcFilter('starred')">★ STARRED</button>
+    </div>
+  </div>
+  <!-- stats row -->
+  <div class="fc-stats-bar">
+    <div class="fc-stats-left">
+      <span class="fc-stat"><span class="fc-stat-dot" style="background:#16a34a"></span><span id="fc-stat-learned">0</span> learned</span>
+      <span class="fc-stat"><span class="fc-stat-dot" style="background:#d97706"></span><span id="fc-stat-starred">0</span> starred</span>
+      <span class="fc-stat"><span class="fc-stat-dot" style="background:#9ba3b2"></span><span id="fc-stat-unseen">0</span> unseen</span>
+    </div>
+    <div class="fc-stats-right">
+      <span class="fc-count" id="fc-count-label">0 cards</span>
+      <button class="fc-action-btn" onclick="markAllLearned()">✓ Mark All Learned</button>
+      <button class="fc-action-btn danger" onclick="resetAllCards()">↺ Reset All</button>
+    </div>
+  </div>
+  <!-- card grid -->
+  <div class="fc-grid" id="fc-grid"></div>
+</div>
+
+<div id="view-scenarios" class="view">
+  <!-- scenario filter bar -->
+  <div class="sc-filter-bar">
+    <div class="sc-stabs" id="sc-stabs">
+      <!-- populated by populateDynamicDOM() from config.scenarios -->
+      <button class="sc-stab active" data-s="" onclick="setScFilter(this,'')">All Scenarios</button>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:16px 2rem 4rem" id="sc-content"></div>
+</div>
+
+<!-- Study mode overlay -->
+<div class="study-overlay" id="study-overlay" onclick="closeStudyOnBg(event)">
+  <button class="study-prev-btn" onclick="studyNav(-1)">‹</button>
+  <div class="study-card" id="study-card">
+    <div class="study-nav">
+      <span class="study-counter" id="study-counter">1 / 53</span>
+      <button class="study-close" onclick="closeStudyMode()">✕ Close</button>
+    </div>
+    <div class="study-badge-row"><span id="study-badge" class="fcc-badge"></span></div>
+    <div class="study-q" id="study-q"></div>
+    <div class="study-hint" onclick="revealStudyAnswer()" id="study-hint">click to reveal answer</div>
+    <div class="study-answer" id="study-answer"></div>
+    <div class="study-footer">
+      <button class="study-fbtn skip" onclick="studySkip()">Skip →</button>
+      <button class="study-fbtn got-it" onclick="studyGotIt()">✓ Got it</button>
+    </div>
+    <div style="margin-top:14px;text-align:center;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 4px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted)"><kbd style="background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 6px">Space</kbd> reveal</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted)"><kbd style="background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 6px">→</kbd> next</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted)"><kbd style="background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 6px">←</kbd> prev</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted)"><kbd style="background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 6px">G</kbd> got it</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted)"><kbd style="background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 6px">Esc</kbd> close</span>
+    </div>
+  </div>
+  <button class="study-next-btn" onclick="studyNav(1)">›</button>
+</div>
+
+<!-- Domain Jump Mini-Nav (visible only in bank view) -->
+<div class="domain-jumpnav" id="domain-jumpnav" title="Jump to domain"></div>
+
+<!-- Quiz Modal -->
+<div class="modal-overlay" id="quiz-modal" onclick="if(event.target===this)cancelQuiz()">
+  <div class="modal-box qm-box">
+    <!-- header: progress + timer + close -->
+    <div class="qm-header">
+      <div class="qm-header-left">
+        <span class="qm-q-label" id="qm-q-label">Q 1 of 30</span>
+        <span class="qm-type-badge" id="qm-type-badge">SINGLE</span>
+        <span class="qm-type-badge" id="qm-difc-badge" hidden></span>
+        <span class="qm-domain" id="qm-domain"></span>
+      </div>
+      <div class="qm-header-right">
+        <span class="qm-timer" id="qm-timer">⏱ —</span>
+        <span class="qm-answered" id="qm-answered">0 answered</span>
+        <button class="modal-close" onclick="cancelQuiz()" title="Cancel quiz">✕</button>
+      </div>
+    </div>
+    <div class="qm-progwrap"><div class="qm-progfill" id="qm-prog"></div></div>
+    <!-- scrollable body -->
+    <div class="modal-body qm-body">
+      <div class="qm-stat-badge" id="qm-stat-badge"></div>
+      <div class="modal-qtext" id="qm-qtext"></div>
+      <ul class="modal-opts" id="qm-opts"></ul>
+      <!-- instant-feedback explanation (hidden until triggered) -->
+      <div class="qm-instant-exp" id="qm-instant-exp" style="display:none">
+        <div class="qm-instant-label">Explanation</div>
+        <div class="modal-exp" id="qm-instant-body"></div>
+      </div>
+    </div>
+    <!-- nav footer -->
+    <div class="modal-nav qm-nav">
+      <button class="btn-modal-nav" id="qm-prev" onclick="quizModalNav(-1)">← Prev</button>
+      <div style="display:flex;gap:7px;align-items:center">
+        <button class="btn-modal-nav qm-submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+      <button class="btn-modal-nav qm-next" id="qm-next" onclick="quizModalNav(1)">Next →</button>
+    </div>
+    <div style="padding:7px 20px 10px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--surface);border-radius:0 0 14px 14px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)"><kbd style="background:var(--card);border:1px solid var(--border);border-radius:3px;padding:1px 5px">←→</kbd> navigate</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)"><kbd style="background:var(--card);border:1px solid var(--border);border-radius:3px;padding:1px 5px">A B C D E</kbd> select option</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)"><kbd style="background:var(--card);border:1px solid var(--border);border-radius:3px;padding:1px 5px">F</kbd> flag</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted)"><kbd style="background:var(--card);border:1px solid var(--border);border-radius:3px;padding:1px 5px">Esc</kbd> cancel</span>
+    </div>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div class="modal-overlay" id="review-modal" onclick="if(event.target===this)closeReviewModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <span class="revst" id="modal-status">✓ CORRECT</span>
+        <span class="modal-title" id="modal-domain">D1: Agentic Architecture</span>
+      </div>
+      <button class="modal-close" onclick="closeReviewModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-qtext" id="modal-qtext"></div>
+      <ul class="modal-opts" id="modal-opts"></ul>
+      <hr class="modal-divider">
+      <div class="modal-section-label">Answer Review</div>
+      <div class="modal-ans-row">
+        <div class="modal-ans-box your" id="modal-your-ans"></div>
+        <div class="modal-ans-box correct-ans" id="modal-correct-ans"></div>
+      </div>
+      <div class="modal-section-label">Explanation</div>
+      <div class="modal-exp" id="modal-exp"></div>
+    </div>
+    <div class="modal-nav">
+      <span class="modal-nav-info" id="modal-nav-info">1 / 1</span>
+      <div class="modal-nav-btns">
+        <button class="btn-modal-nav" id="modal-prev" onclick="modalNav(-1)">← Prev</button>
+        <button class="btn-modal-nav" id="modal-next" onclick="modalNav(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════════════════
+     CCA MASTER EXAM PREP  —  V10 PATCH BLOCK
+     Insert this entire block just before the closing /body tag in V9.
+     No other changes needed — the Data button is injected via JS below.
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<style>
+/* ── Data Export / Import Modal ── */
+.data-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.data-modal-overlay.open{opacity:1;pointer-events:all}
+.data-modal-box{background:var(--card);border-radius:14px;width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);transform:translateY(16px);transition:transform .2s;overflow:hidden}
+.data-modal-overlay.open .data-modal-box{transform:translateY(0)}
+.data-modal-hdr{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.data-modal-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+.data-modal-body{padding:20px 22px;overflow-y:auto;flex:1}
+.data-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.4rem}
+.data-stat-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.data-stat-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--acc);line-height:1}
+.data-stat-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:3px}
+.data-section{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.data-section-title{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text);margin-bottom:6px}
+.data-section-desc{font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.data-section-desc code{font-family:'JetBrains Mono',monospace;font-size:.75rem;background:var(--surface);padding:1px 5px;border-radius:3px;color:var(--acc2)}
+.data-btn{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:8px 18px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:all .2s;width:100%}
+.data-btn:hover{border-color:var(--acc);color:var(--acc)}
+.data-btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.data-btn.primary:hover{opacity:.85}
+.data-btn.danger{border-color:var(--acc4);color:var(--acc4)}
+.data-btn.danger:hover{background:rgba(200,37,30,.08)}
+.data-status{font-family:'JetBrains Mono',monospace;font-size:.72rem;margin-top:8px;min-height:18px;text-align:center;transition:color .2s}
+.data-status.ok{color:var(--acc3)}
+.data-status.err{color:var(--acc4)}
+.data-preview{display:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:12px}
+.data-preview-title{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.data-preview-body{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);white-space:pre-wrap;word-break:break-all;max-height:160px;overflow-y:auto;line-height:1.55}
+.data-preview-actions{display:flex;gap:8px;margin-top:12px}
+.data-preview-actions .data-btn{flex:1}
+body.dark .data-section{background:var(--card)}
+body.dark .data-preview{background:var(--surface)}
+/* ── V11 FEATURE CSS ──────────────────────────────────────────────────────── */
+
+/* Streak badge in header */
+#streak-badge{display:none;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;color:#d97706;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);border-radius:20px;padding:4px 12px;align-items:center;gap:4px;letter-spacing:.02em}
+body.dark #streak-badge{color:#fbbf24;background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.4)}
+
+/* Exam sim button */
+.exam-sim-btn{background:linear-gradient(135deg,#7c3aed,#6d28d9)!important;border-color:#6d28d9!important;margin-left:auto}
+.exam-sim-btn:hover{opacity:.88!important}
+
+/* Weak zone drill button */
+.weak-zone-btn{color:#dc2626!important;border-color:#dc2626!important}
+.weak-zone-btn:hover{background:#dc2626!important;color:#fff!important}
+
+/* Mastery border indicators on question cards */
+.qcard.mastery-mastered{border-left:4px solid #16a34a}
+.qcard.mastery-struggling{border-left:4px solid #d97706}
+.qcard.mastery-failing{border-left:4px solid #dc2626}
+.qcard.mastery-unseen{border-left:4px solid transparent}
+
+/* Note button on question cards */
+.note-btn{font-size:.68rem;padding:2px 8px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.note-btn:hover{border-color:var(--bh);color:var(--text)}
+.note-btn.has-note{color:#d97706;border-color:rgba(217,119,6,.4);background:rgba(217,119,6,.06)}
+.note-btn.has-note:hover{background:rgba(217,119,6,.12)}
+
+/* Timer danger pulse */
+.timer-danger{animation:timer-pulse 1s ease-in-out infinite}
+@keyframes timer-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Difficulty badge (inline helper - also built in JS getDiffBadge) */
+.difc-badge{margin-left:6px}
+
+/* Modal note area */
+.modal-note-area{margin-bottom:12px;padding:10px 14px;border-radius:8px;background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.25)}
+.modal-note-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#b45309;margin-bottom:5px}
+.modal-note-text{font-size:.88rem;line-height:1.55;color:var(--text);white-space:pre-wrap}
+.modal-add-note-btn{font-size:.75rem;font-family:'JetBrains Mono',monospace;background:transparent;border:1px dashed rgba(217,119,6,.4);border-radius:5px;color:#b45309;padding:5px 12px;cursor:pointer;transition:all .2s}
+.modal-add-note-btn:hover{background:rgba(217,119,6,.08);border-style:solid}
+
+/* Note modal */
+.note-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;align-items:center;justify-content:center;padding:1rem}
+.note-modal-overlay.open{display:flex}
+.note-modal-box{background:var(--card);border:1px solid var(--border);border-radius:14px;width:100%;max-width:560px;padding:1.8rem;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.note-modal-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.note-modal-qpreview{font-size:.82rem;color:var(--muted);line-height:1.5;margin-bottom:1rem;padding:8px 12px;background:var(--surface);border-radius:6px;border-left:3px solid var(--border);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.note-textarea{width:100%;min-height:100px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.88rem;font-family:'Lato',sans-serif;resize:vertical;background:var(--bg);color:var(--text);line-height:1.55;transition:border-color .2s}
+.note-textarea:focus{outline:none;border-color:var(--acc)}
+.note-modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem}
+body.dark .note-modal-box{background:var(--card)}
+body.dark .note-textarea{background:var(--surface)}
+
+</style>
+
+<!-- Question Import Modal -->
+<div class="data-modal-overlay" id="import-q-modal" onclick="if(event.target===this)closeImportQModal()">
+  <div class="data-modal-box" style="max-width:500px">
+    <div class="data-modal-hdr">
+      <div class="data-modal-title">&#128193; Import Questions</div>
+      <button class="data-modal-close" onclick="closeImportQModal()">&#10005;</button>
+    </div>
+    <div class="data-modal-body">
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">
+        Load questions from a <code>.json</code> file. The file should be either:
+        <br>• An array: <code>[{d, type, q, opts, ans, exp, src, difc}, …]</code>
+        <br>• A bank object: <code>{"bankId": [questions…]}</code>
+        <br><br>This replaces the current in-session bank without modifying <code>questions.json</code> on disk.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:.8rem">
+        <input type="file" id="import-q-file" accept=".json" onchange="handleImportQFile(this)"
+          style="font-family:'JetBrains Mono',monospace;font-size:.8rem;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)">
+        <div id="import-q-status" class="data-status" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;min-height:1.5em"></div>
+        <div style="display:flex;gap:.6rem">
+          <button class="btnpri" onclick="confirmImportQ()">Load Questions</button>
+          <button class="btnsec" onclick="closeImportQModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Data Export / Import Modal -->
+<div class="data-modal-overlay" id="data-modal" onclick="if(event.target===this)closeDataModal()">
+  <div class="data-modal-box">
+    <div class="data-modal-hdr">
+      <div class="data-modal-title">&#8645; Progress Data</div>
+      <button class="modal-close" onclick="closeDataModal()">&#10005;</button>
+    </div>
+    <div class="data-modal-body">
+      <div class="data-stat-grid" id="dm-stat-grid"></div>
+
+      <div class="data-section">
+        <div class="data-section-title">Export</div>
+        <div class="data-section-desc">Downloads a <code>progress_backup_YYYY-MM-DD.json</code> to your machine. Copy it anywhere and use Import below to restore everything: quiz history, question stats, flagged items, flash card state, and preferences.</div>
+        <button class="data-btn primary" onclick="doExport()">&#11015; Export progress as JSON</button>
+        <div class="data-status" id="dm-export-status"></div>
+      </div>
+
+      <div class="data-section">
+        <div class="data-section-title">Import</div>
+        <div class="data-section-desc">Select a previously exported JSON file. <strong style="color:var(--acc4)">This overwrites current progress in this browser.</strong></div>
+        <input type="file" id="dm-file" accept=".json" style="display:none" onchange="doImport(this)">
+        <button class="data-btn" onclick="document.getElementById('dm-file').click()">&#11014; Choose JSON file to import&hellip;</button>
+        <div class="data-status" id="dm-import-status"></div>
+        <div class="data-preview" id="dm-preview">
+          <div class="data-preview-title">File preview</div>
+          <div class="data-preview-body" id="dm-preview-body"></div>
+          <div class="data-preview-actions">
+            <button class="data-btn primary" onclick="confirmImport()">&#10003; Confirm import</button>
+            <button class="data-btn" onclick="cancelImport()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="data-section">
+        <div class="data-section-title">Reset all progress</div>
+        <div class="data-section-desc">Clears all quiz history, question stats, flagged questions, and flash card progress from this browser. <strong style="color:var(--acc4)">Export first if you want a backup.</strong></div>
+        <button class="data-btn danger" onclick="resetAllProgress()">&#9888; Reset all progress data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Note Modal -->
+<div class="note-modal-overlay" id="note-modal" onclick="if(event.target===this)closeNoteModal()">
+  <div class="note-modal-box">
+    <div class="note-modal-title">📝 My Study Note</div>
+    <div class="note-modal-qpreview" id="note-modal-qtext"></div>
+    <textarea class="note-textarea" id="note-textarea" placeholder="Write your mnemonic, key insight, or anything that helps you remember this question…" maxlength="500"></textarea>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);margin-top:4px;text-align:right">max 500 characters</div>
+    <div class="note-modal-actions">
+      <button class="btnsec" onclick="closeNoteModal()">Cancel</button>
+      <button class="btnpri" onclick="saveNoteFromModal()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Mind Map Modal ──────────────────────────────────────── -->
+<style>
+#mm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  background: #F7F8FC;
+  animation: mmFadeIn .18s ease;
+}
+#mm-modal.open { display: block; }
+@keyframes mmFadeIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+
+#mm-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#mm-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 10000;
+  height: 32px;
+  padding: 0 13px 0 10px;
+  border-radius: 7px;
+  background: rgba(17,24,39,.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255,255,255,.92);
+  border: 1px solid rgba(255,255,255,.18);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: 'Inter','Segoe UI',system-ui,sans-serif;
+  letter-spacing: .02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .15s, border-color .15s;
+  user-select: none;
+}
+#mm-close-btn:hover {
+  background: rgba(17,24,39,.82);
+  border-color: rgba(255,255,255,.32);
+}
+#mm-close-btn svg { flex-shrink: 0; }
+
+#mm-esc-hint {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  font-size: 10.5px;
+  color: rgba(17,24,39,.38);
+  font-family: 'JetBrains Mono', monospace;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .3s;
+  white-space: nowrap;
+}
+</style>
+
+<div id="mm-modal">
+  <button id="mm-close-btn" onclick="closeMindmapModal()" title="Close mind map (Esc)">
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+      <line x1="1" y1="1" x2="10" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="10" y1="1" x2="1" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Close
+  </button>
+  <iframe id="mm-iframe" src="mindmap.html" title="CCA Mind Map"></iframe>
+</div>
+
+<script>
+function openMindmapModal() {
+  document.getElementById('mm-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMindmapModal() {
+  document.getElementById('mm-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.getElementById('mm-modal').classList.contains('open')) {
+    closeMindmapModal();
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  { "d": 0, "q": "State Newton's First Law of Motion.", "a": "<strong>An object at rest stays at rest, and an object in motion stays in motion at constant velocity</strong>, unless acted upon by a net external force. Also called the <em>Law of Inertia</em>." },
+  { "d": 0, "q": "What is the relationship between net force, mass, and acceleration (Newton's Second Law)?", "a": "<strong>F<sub>net</sub> = ma</strong> — Net force equals mass times acceleration. Both F and a are vectors; they always point in the same direction." },
+  { "d": 0, "q": "State Newton's Third Law of Motion.", "a": "For every action force, there is an equal and opposite <strong>reaction force</strong> acting on a different object. Forces always come in action-reaction pairs." },
+  { "d": 0, "q": "What is the formula for gravitational potential energy near Earth's surface?", "a": "<strong>U<sub>g</sub> = mgh</strong> — where m = mass (kg), g = 9.8 m/s², h = height above reference point (m). Energy is stored, not dissipated." },
+  { "d": 0, "q": "Define kinetic energy and give its formula.", "a": "<strong>KE = ½mv²</strong> — energy possessed by a moving object. Depends on mass and the <em>square</em> of speed. Doubling speed quadruples KE." },
+  { "d": 0, "q": "What is the Work-Energy Theorem?", "a": "<strong>W<sub>net</sub> = ΔKE</strong> — the net work done on an object equals its change in kinetic energy. Applies even when multiple forces act." },
+  { "d": 0, "q": "What is the formula for the period of a simple pendulum?", "a": "<strong>T = 2π√(L/g)</strong> — depends only on length L and gravitational acceleration g. Completely independent of mass and amplitude (for small angles)." },
+  { "d": 0, "q": "Define impulse and state the Impulse-Momentum Theorem.", "a": "<strong>J = FΔt = Δp</strong> — Impulse equals force × time = change in momentum. Explains why airbags (longer Δt) reduce injury force." },
+
+  { "d": 1, "q": "State Coulomb's Law.", "a": "<strong>F = kq₁q₂/r²</strong> — electrostatic force between two point charges. k = 8.99×10⁹ N·m²/C². Force is attractive for opposite charges, repulsive for like charges." },
+  { "d": 1, "q": "What is the relationship between electric field and electric force?", "a": "<strong>E = F/q</strong> — Electric field at a point is the force per unit positive test charge placed there. Units: N/C or V/m." },
+  { "d": 1, "q": "State Gauss's Law.", "a": "<strong>Φ<sub>E</sub> = Q<sub>enc</sub>/ε₀</strong> — Total electric flux through any closed surface equals the enclosed charge divided by ε₀. Useful for symmetric charge distributions." },
+  { "d": 1, "q": "What is Ohm's Law?", "a": "<strong>V = IR</strong> — Voltage equals current times resistance. Ohmic materials obey this linearly; non-ohmic materials (diodes, bulbs) do not." },
+  { "d": 1, "q": "How do resistors combine in series vs. parallel?", "a": "<strong>Series: R<sub>eq</sub> = R₁ + R₂ + …</strong> — current same, voltages add.<br><strong>Parallel: 1/R<sub>eq</sub> = 1/R₁ + 1/R₂ + …</strong> — voltage same, currents add." },
+  { "d": 1, "q": "State Faraday's Law of Induction.", "a": "<strong>ε = −dΦ<sub>B</sub>/dt</strong> — Induced EMF equals the negative rate of change of magnetic flux. The minus sign enforces Lenz's Law (induced current opposes the change)." },
+
+  { "d": 2, "q": "What is the relationship between wave speed, frequency, and wavelength?", "a": "<strong>v = fλ</strong> — wave speed equals frequency times wavelength. For light in vacuum v = c = 3×10⁸ m/s; f and λ vary, their product is always c." },
+  { "d": 2, "q": "What conditions produce constructive vs. destructive interference?", "a": "<strong>Constructive: path difference = nλ</strong> (n = 0, 1, 2, …) — waves reinforce.<br><strong>Destructive: path difference = (n + ½)λ</strong> — waves cancel. Applies to double-slit, thin films, standing waves." },
+  { "d": 2, "q": "State Snell's Law of refraction.", "a": "<strong>n₁ sin θ₁ = n₂ sin θ₂</strong> — light bends toward the normal when entering a denser medium (higher n). Used to calculate angles and critical angle for total internal reflection." },
+  { "d": 2, "q": "What is the thin-lens equation?", "a": "<strong>1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub></strong> — relates focal length f, object distance d<sub>o</sub>, image distance d<sub>i</sub>. Converging lenses have positive f; diverging lenses have negative f." },
+
+  { "d": 3, "q": "State the Zeroth Law of Thermodynamics.", "a": "If system A is in thermal equilibrium with system B, and B with system C, then <strong>A is in thermal equilibrium with C</strong>. This defines temperature as a transitive property." },
+  { "d": 3, "q": "State the First Law of Thermodynamics.", "a": "<strong>ΔU = Q − W</strong> — change in internal energy equals heat added to the system minus work done BY the system. Energy is conserved." },
+  { "d": 3, "q": "State the Second Law of Thermodynamics.", "a": "Entropy of an isolated system <strong>never decreases</strong>. Heat flows spontaneously from hot to cold; no heat engine can be 100% efficient. ΔS<sub>universe</sub> ≥ 0." },
+  { "d": 3, "q": "What is the efficiency of an ideal Carnot engine?", "a": "<strong>η = 1 − T<sub>C</sub>/T<sub>H</sub></strong> — where temperatures are in Kelvin. This is the maximum possible efficiency for any heat engine operating between T<sub>H</sub> and T<sub>C</sub>." },
+
+  { "d": 4, "q": "What is the photoelectric effect and what does it prove?", "a": "Light striking a metal surface ejects electrons only if <strong>frequency ≥ threshold frequency</strong>, regardless of intensity. Proves light comes in discrete packets (photons) with energy E = hf." },
+  { "d": 4, "q": "State the de Broglie hypothesis.", "a": "Every moving particle has an associated wavelength: <strong>λ = h/p = h/(mv)</strong> — where h is Planck's constant, p is momentum. Explains electron diffraction and the wave nature of matter." },
+  { "d": 4, "q": "What is the Heisenberg Uncertainty Principle?", "a": "<strong>ΔxΔp ≥ ℏ/2</strong> — position and momentum cannot both be known exactly simultaneously. Not a measurement limitation — a fundamental property of quantum systems." },
+  { "d": 4, "q": "What is mass-energy equivalence?", "a": "<strong>E = mc²</strong> (Einstein) — mass and energy are interconvertible. c² ≈ 9×10¹⁶ m²/s², so even tiny masses represent enormous energy. Basis of nuclear fission and fusion." }
+]

@@ -1,0 +1,65 @@
+{
+  "app": {
+    "title": "AP Physics — Exam Prep",
+    "logo_primary": "Physics",
+    "logo_accent": "Master",
+    "logo_suffix": "Exam Prep",
+    "version": "1",
+    "localStorage_prefix": "phyprep_"
+  },
+  "exam": {
+    "name": "AP Physics",
+    "code": "AP-PHY",
+    "hero_title_line1": "AP",
+    "hero_title_accent": "Physics",
+    "hero_title_line2": "Exam Prep",
+    "hero_description": "Complete question bank covering all five exam domains — Mechanics, Electricity & Magnetism, Waves & Optics, Thermodynamics, and Modern Physics.",
+    "pass_score": 65,
+    "full_exam_questions": 50,
+    "full_exam_time_minutes": 90
+  },
+  "domains": [
+    { "name": "Mechanics",                 "weight": "35%", "color": "#c45e08" },
+    { "name": "Electricity & Magnetism",   "weight": "25%", "color": "#1a5fa8" },
+    { "name": "Waves & Optics",            "weight": "20%", "color": "#1a7835" },
+    { "name": "Thermodynamics",            "weight": "15%", "color": "#6d28d9" },
+    { "name": "Modern Physics",            "weight": "5%",  "color": "#c8251e" }
+  ],
+  "sources": {
+    "TB":  "Textbook",
+    "PP":  "Past Papers",
+    "PL":  "Practice Labs",
+    "REV": "Review Guide",
+    "VID": "Video Lectures"
+  },
+  "scenarios": [
+    {
+      "title": "Projectile Motion Analysis",
+      "color": "#c45e08",
+      "domains": "Mechanics",
+      "description": "A ball is launched from the edge of a cliff at an angle θ above the horizontal with initial speed v₀ = 20 m/s. The cliff is 45 m above the ground. Air resistance is neglected. You must analyse the motion, determine range, time of flight, and maximum height, then answer exam-style questions requiring both conceptual understanding and calculation."
+    },
+    {
+      "title": "DC Circuit Lab",
+      "color": "#1a5fa8",
+      "domains": "Electricity & Magnetism",
+      "description": "A laboratory circuit consists of a 12 V EMF source (internal resistance 0.5 Ω), three external resistors (R₁ = 4 Ω, R₂ = 6 Ω, R₃ = 12 Ω), and a capacitor (C = 100 µF) in a mixed series-parallel topology. You must determine equivalent resistance, branch currents, power dissipation, and steady-state capacitor charge."
+    }
+  ],
+  "banks": [
+    {
+      "id": "primary",
+      "label": "AP Physics Primary Bank",
+      "description": "Comprehensive AP Physics question bank"
+    }
+  ],
+  "readiness": {
+    "weights": { "cumulative": 0.55, "recent": 0.30, "coverage": 0.15 },
+    "verdicts": [
+      { "min": 85, "label": "EXAM READY"   },
+      { "min": 70, "label": "NEARLY THERE" },
+      { "min": 50, "label": "IN PROGRESS"  },
+      { "min":  0, "label": "EARLY STAGE"  }
+    ]
+  }
+}

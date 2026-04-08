@@ -1,0 +1,181 @@
+{
+  "primary": [
+    {
+      "d": 0, "type": "single", "src": "PP", "difc": "easy",
+      "q": "A 5 kg block slides down a frictionless incline at 30° to the horizontal. What is the acceleration of the block?",
+      "opts": ["9.8 m/s²", "4.9 m/s²", "8.5 m/s²", "2.5 m/s²"],
+      "ans": [1],
+      "exp": "On a frictionless incline, acceleration = g sin θ = 9.8 × sin 30° = 9.8 × 0.5 = 4.9 m/s². Mass cancels out — all objects accelerate identically regardless of mass on a frictionless surface."
+    },
+    {
+      "d": 0, "type": "single", "src": "TB", "difc": "med",
+      "q": "A projectile is launched horizontally from a height of 20 m. Ignoring air resistance, how long does it take to hit the ground? (g = 10 m/s²)",
+      "opts": ["1 s", "2 s", "4 s", "√2 s"],
+      "ans": [1],
+      "exp": "For horizontal launch, vertical motion is free fall: h = ½gt² → t = √(2h/g) = √(2×20/10) = √4 = 2 s. Horizontal velocity does not affect the time of flight."
+    },
+    {
+      "d": 0, "type": "multi", "src": "TB", "difc": "med",
+      "q": "Which of the following are conserved in an elastic collision? (Select all that apply.)",
+      "opts": ["Kinetic energy", "Momentum", "Total mechanical energy", "Velocity of each object"],
+      "ans": [0, 1, 2],
+      "exp": "In an elastic collision, both kinetic energy AND momentum are conserved. Total mechanical energy (KE + PE, but PE = 0 during collision) is also conserved. Individual velocities change — objects exchange speeds in a head-on collision between equal masses."
+    },
+    {
+      "d": 0, "type": "single", "src": "PP", "difc": "hard",
+      "q": "A satellite orbits Earth at radius r. If it moves to an orbit at radius 4r, by what factor does its orbital speed change?",
+      "opts": ["½", "¼", "2", "4"],
+      "ans": [0],
+      "exp": "Orbital speed v = √(GM/r). If r → 4r, v → √(GM/4r) = ½√(GM/r). Speed is halved. Orbital period follows Kepler's Third Law: T² ∝ r³, so period increases by 4r^(3/2)/r^(3/2) = 8×."
+    },
+    {
+      "d": 0, "type": "single", "src": "REV", "difc": "easy",
+      "q": "A car of mass 1000 kg accelerates uniformly from 0 to 20 m/s in 5 s. What net force acts on the car?",
+      "opts": ["4000 N", "2000 N", "200 N", "100 N"],
+      "ans": [0],
+      "exp": "a = Δv/Δt = 20/5 = 4 m/s². F = ma = 1000 × 4 = 4000 N. This is the net force — friction and driving force together produce this net effect."
+    },
+
+    {
+      "d": 1, "type": "single", "src": "TB", "difc": "easy",
+      "q": "Two parallel plates separated by 0.01 m have a voltage of 100 V across them. What is the electric field between the plates?",
+      "opts": ["10 000 V/m", "1 000 V/m", "100 V/m", "1 V/m"],
+      "ans": [0],
+      "exp": "For a uniform field between parallel plates: E = V/d = 100/0.01 = 10 000 V/m. The field points from the positive plate to the negative plate."
+    },
+    {
+      "d": 1, "type": "single", "src": "PP", "difc": "med",
+      "q": "Three resistors of 6 Ω, 3 Ω, and 2 Ω are connected in parallel. What is the equivalent resistance?",
+      "opts": ["1 Ω", "11 Ω", "3.67 Ω", "0.5 Ω"],
+      "ans": [0],
+      "exp": "1/R = 1/6 + 1/3 + 1/2 = 1/6 + 2/6 + 3/6 = 6/6 = 1. So R = 1 Ω. In parallel, equivalent resistance is always less than the smallest individual resistor."
+    },
+    {
+      "d": 1, "type": "multi", "src": "TB", "difc": "hard",
+      "q": "Which of the following will increase the capacitance of a parallel-plate capacitor? (Select all that apply.)",
+      "opts": ["Increasing the plate area", "Decreasing the plate separation", "Inserting a dielectric material between the plates", "Increasing the voltage across the plates"],
+      "ans": [0, 1, 2],
+      "exp": "C = κε₀A/d. Capacitance increases with: larger area A, smaller separation d, or higher dielectric constant κ (inserting dielectric). Voltage does not appear in the capacitance formula — changing voltage changes Q but not C."
+    },
+    {
+      "d": 1, "type": "single", "src": "REV", "difc": "med",
+      "q": "A wire carrying 2 A is placed perpendicular to a magnetic field of 0.5 T. The wire is 0.3 m long. What force acts on the wire?",
+      "opts": ["0.3 N", "1.0 N", "0.15 N", "3.0 N"],
+      "ans": [0],
+      "exp": "F = BIL sin θ = 0.5 × 2 × 0.3 × sin 90° = 0.3 N. Because the wire is perpendicular to B, sin 90° = 1. The force direction is given by the right-hand rule."
+    },
+
+    {
+      "d": 2, "type": "single", "src": "TB", "difc": "easy",
+      "q": "Light travels from glass (n = 1.5) into air (n = 1.0) at an angle of incidence of 30°. What is the angle of refraction?",
+      "opts": ["48.6°", "19.5°", "30°", "90°"],
+      "ans": [0],
+      "exp": "Snell's Law: n₁ sin θ₁ = n₂ sin θ₂ → 1.5 × sin 30° = 1.0 × sin θ₂ → sin θ₂ = 1.5 × 0.5 = 0.75 → θ₂ = 48.6°. Light bends away from the normal when entering a less dense medium."
+    },
+    {
+      "d": 2, "type": "single", "src": "PP", "difc": "med",
+      "q": "In a double-slit experiment, the slit separation is 0.2 mm and the screen is 1 m away. If light of wavelength 500 nm is used, what is the fringe spacing?",
+      "opts": ["2.5 mm", "0.25 mm", "25 mm", "0.025 mm"],
+      "ans": [0],
+      "exp": "Fringe spacing Δy = λL/d = (500×10⁻⁹ × 1) / (0.2×10⁻³) = 500×10⁻⁹ / 2×10⁻⁴ = 2.5×10⁻³ m = 2.5 mm. Larger slit separation → smaller fringe spacing."
+    },
+    {
+      "d": 2, "type": "single", "src": "TB", "difc": "hard",
+      "q": "A converging lens has focal length 20 cm. An object is placed 30 cm from the lens. Where is the image formed?",
+      "opts": ["60 cm on the far side", "60 cm on the near side", "12 cm on the far side", "12 cm on the near side"],
+      "ans": [0],
+      "exp": "Thin lens: 1/f = 1/dₒ + 1/dᵢ → 1/20 = 1/30 + 1/dᵢ → 1/dᵢ = 1/20 − 1/30 = 3/60 − 2/60 = 1/60 → dᵢ = 60 cm. Positive dᵢ means real image on the far side. Magnification m = −60/30 = −2× (inverted, larger)."
+    },
+
+    {
+      "d": 3, "type": "single", "src": "TB", "difc": "easy",
+      "q": "An ideal gas is compressed isothermally. What happens to its internal energy?",
+      "opts": ["It stays the same", "It increases", "It decreases", "It depends on the gas"],
+      "ans": [0],
+      "exp": "For an ideal gas, internal energy depends only on temperature (U = nCᵥT). In an isothermal process, temperature is constant, so ΔU = 0. Work done on the gas equals heat released by the gas."
+    },
+    {
+      "d": 3, "type": "single", "src": "PP", "difc": "med",
+      "q": "A heat engine absorbs 800 J from a hot reservoir and exhausts 600 J to a cold reservoir. What is its efficiency?",
+      "opts": ["25%", "75%", "33%", "150%"],
+      "ans": [0],
+      "exp": "η = W/Q_H = (Q_H − Q_C)/Q_H = (800 − 600)/800 = 200/800 = 0.25 = 25%. The engine converts only 25% of heat input into work; the rest is rejected to the cold reservoir."
+    },
+    {
+      "d": 3, "type": "multi", "src": "REV", "difc": "hard",
+      "q": "Which of the following processes result in an increase in entropy of the system? (Select all that apply.)",
+      "opts": ["Free expansion of a gas into vacuum", "Melting of ice at 0°C", "Isothermal compression of an ideal gas", "Boiling of water at 100°C"],
+      "ans": [0, 1, 3],
+      "exp": "Entropy increases when disorder increases: free expansion (gas occupies more volume), melting (solid → liquid, more disorder), boiling (liquid → gas, huge disorder increase). Isothermal compression reduces volume and order, so entropy of the system decreases (though universe entropy still increases due to heat released)."
+    },
+
+    {
+      "d": 4, "type": "single", "src": "TB", "difc": "easy",
+      "q": "Light of frequency 6×10¹⁴ Hz hits a metal surface. The work function of the metal is 2 eV. What is the maximum kinetic energy of the emitted photoelectrons? (h = 4.14×10⁻¹⁵ eV·s)",
+      "opts": ["0.48 eV", "2.48 eV", "4.96 eV", "No electrons are emitted"],
+      "ans": [0],
+      "exp": "E_photon = hf = 4.14×10⁻¹⁵ × 6×10¹⁴ = 2.48 eV. KE_max = E_photon − φ = 2.48 − 2.0 = 0.48 eV. Since E_photon > φ, electrons are emitted with a maximum KE of 0.48 eV."
+    },
+    {
+      "d": 4, "type": "single", "src": "PP", "difc": "med",
+      "q": "An electron has a de Broglie wavelength of 0.1 nm. What is its momentum? (h = 6.63×10⁻³⁴ J·s)",
+      "opts": ["6.63×10⁻²⁴ kg·m/s", "6.63×10⁻²⁵ kg·m/s", "6.63×10⁻²³ kg·m/s", "1.66×10⁻²⁴ kg·m/s"],
+      "ans": [0],
+      "exp": "p = h/λ = 6.63×10⁻³⁴ / (0.1×10⁻⁹) = 6.63×10⁻³⁴ / 10⁻¹⁰ = 6.63×10⁻²⁴ kg·m/s. The de Broglie relation λ = h/p directly gives momentum from wavelength."
+    },
+    {
+      "d": 4, "type": "single", "src": "REV", "difc": "hard",
+      "q": "In nuclear fission of U-235, a neutron is absorbed producing Ba-141, Kr-92, and 3 neutrons. What happens to the 'missing' mass?",
+      "opts": [
+        "It is converted to energy according to E = mc²",
+        "It is carried away by the neutrons",
+        "It is accounted for in binding energy with no conversion",
+        "It is lost as heat during the reaction"
+      ],
+      "ans": [0],
+      "exp": "The mass of reactants slightly exceeds the mass of products. This mass defect Δm is converted directly to energy: E = Δmc². For U-235 fission, approximately 200 MeV of energy is released per reaction — about 2.5 million times more energy per kg than chemical combustion."
+    },
+
+    {
+      "d": 0, "type": "single", "src": "TB", "difc": "med",
+      "q": "A spring with spring constant k = 200 N/m is compressed by 0.05 m. What is the elastic potential energy stored?",
+      "opts": ["0.25 J", "5 J", "10 J", "0.025 J"],
+      "ans": [0],
+      "exp": "PE_spring = ½kx² = ½ × 200 × (0.05)² = 100 × 0.0025 = 0.25 J. The energy scales as the square of displacement — doubling the compression stores four times the energy.",
+      "s": 0
+    },
+    {
+      "d": 0, "type": "single", "src": "TB", "difc": "easy",
+      "q": "In the projectile motion scenario, the ball is launched at 20 m/s horizontally. What is its horizontal velocity just before hitting the ground?",
+      "opts": ["20 m/s", "0 m/s", "Depends on height", "Less than 20 m/s due to gravity"],
+      "ans": [0],
+      "exp": "Horizontal velocity is constant (no air resistance): v_x = 20 m/s throughout. Gravity only affects vertical velocity. This is a key principle: horizontal and vertical motion are independent.",
+      "s": 0
+    },
+    {
+      "d": 0, "type": "multi", "src": "PP", "difc": "hard",
+      "q": "A ball is launched at angle θ from a cliff. Which of the following quantities remain constant throughout the flight? (Select all that apply.)",
+      "opts": ["Horizontal velocity component", "Vertical acceleration", "Speed", "Kinetic energy"],
+      "ans": [0, 1],
+      "exp": "Horizontal velocity is constant (no air resistance). Vertical acceleration = g = 9.8 m/s² downward, always constant. Speed and KE change as the ball gains/loses vertical velocity — they are minimum at the top of the trajectory (if launched upward) and maximum just before impact.",
+      "s": 0
+    },
+
+    {
+      "d": 1, "type": "single", "src": "TB", "difc": "med",
+      "q": "In the DC circuit scenario, what is the equivalent resistance of R₂ = 6 Ω and R₃ = 12 Ω in parallel?",
+      "opts": ["4 Ω", "18 Ω", "9 Ω", "2 Ω"],
+      "ans": [0],
+      "exp": "1/R_parallel = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4, so R_parallel = 4 Ω. This parallel combination then combines with R₁ = 4 Ω in series for the total external resistance.",
+      "s": 1
+    },
+    {
+      "d": 1, "type": "single", "src": "PP", "difc": "hard",
+      "q": "In the DC circuit, with the parallel combination of R₂ and R₃ (= 4 Ω) in series with R₁ = 4 Ω and internal resistance r = 0.5 Ω, what current flows from the 12 V source?",
+      "opts": ["1.41 A", "2 A", "1.5 A", "3 A"],
+      "ans": [0],
+      "exp": "R_total = r + R₁ + R_parallel = 0.5 + 4 + 4 = 8.5 Ω. I = V/R = 12/8.5 ≈ 1.41 A. The internal resistance reduces the terminal voltage: V_terminal = 12 − 1.41×0.5 ≈ 11.3 V.",
+      "s": 1
+    }
+  ]
+}
